@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   POST & PORCH - PREMIUM "BUILD YOUR CURB" PROTOTYPE
-  VERSION 2026-11-28 - build v0.1 (PREVIEW ONLY: not on Shopify, not live, nothing wired)
+  VERSION 2026-11-29 - build v0.2: hero scene is real 3D (three.js r170, curb3d.js), 2D composite kept as fallback; v0.1 archived at /v1/ (PREVIEW ONLY: not on Shopify, not live, nothing wired)
   Devices: #1 Build Your Curb (configurator + Day/After dark), #3 Inside the Malone (scroll exploded view + drag-to-spin)
   Prices/variant IDs: snapshot of postandporch.com/products.json on 2026-11-28. RE-CHECK BEFORE ANY LAUNCH.
 -->
@@ -70,6 +70,10 @@ button{font:inherit;color:inherit}
 /* scene: everything is positioned in cqw so the scene scales as one image */
 .scene{position:relative;container-type:inline-size;aspect-ratio:1/1;width:100%;max-width:640px;border-radius:var(--radius);overflow:hidden;background:#c9c4bb;box-shadow:var(--shadow);isolation:isolate}
 .scene>*{position:absolute}
+.scene canvas.c3d{inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .5s}
+.scene.is3d canvas.c3d{opacity:1}
+.scene.is3d canvas.c3d:active{cursor:grabbing}
+.scene.is3d>.plate,.scene.is3d>.tint,.scene.is3d>.glow,.scene.is3d>.obj,.scene.is3d>.shadow-mb,.scene.is3d>.shadow-pl{visibility:hidden}
 .scene .plate{inset:0;width:100%;height:100%;object-fit:cover;transition:filter .7s}
 .scene .tint{inset:0;background:linear-gradient(#0a142c,#14213f);mix-blend-mode:multiply;opacity:0;transition:opacity .7s;pointer-events:none}
 .scene.night .tint{opacity:.86}
@@ -280,6 +284,7 @@ footer p{max-width:78ch}
   .js .rv{opacity:1;transform:none}
 }
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -470,7 +475,7 @@ footer p{max-width:78ch}
 
 <footer>
   <div class="wrap">
-    <p><strong>Design preview.</strong> This is an unpublished prototype. The house and curb scene is a design preview: the brick house backdrop is AI-generated and the products are composited from real Post &amp; Porch product photography. The 3D spin model is an illustration built from those photos. Actual color, size and finish may vary. Prices, variants and availability are set on postandporch.com at checkout.</p>
+    <p><strong>Design preview.</strong> This is an unpublished prototype. The house and curb scene is a design preview: a simplified 3D illustration modelled on Post &amp; Porch products (where 3D is unavailable, it falls back to an AI-generated brick house backdrop composited with real Post &amp; Porch product photography). The 3D spin model is an illustration built from those photos. Actual color, size and finish may vary. Prices, variants and availability are set on postandporch.com at checkout.</p>
     <p>Post &amp; Porch &middot; 1273 S. Redwood Rd. Unit 1, Woods Cross, UT 84087</p>
   </div>
 </footer>
@@ -589,7 +594,9 @@ footer p{max-width:78ch}
     scene.classList.toggle('night', S.night);
     $$('#dn button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.time === 'night') === S.night)); });
     var dn = $('#dn'); dn.classList.toggle('hint', S.lamp && !S.night);
+    emit3d();
   }
+  function emit3d() { try { scene.dispatchEvent(new CustomEvent('pp:state', {detail: S})); } catch (e) {} }
 
   /* ======================= PANEL ======================= */
   var STEPS = ['Colour', 'Post', 'Numbers', 'Planter', 'Light'];
@@ -598,7 +605,7 @@ footer p{max-width:78ch}
     var b = document.createElement('button'); b.type = 'button'; b.className = 'step'; b.setAttribute('role', 'tab'); b.dataset.i = i;
     b.innerHTML = '<b>' + (i + 1) + '</b>' + n; b.addEventListener('click', function () { go(i); interact('build_curb', 'step_tab', {step: n.toLowerCase()}); }); stepsEl.appendChild(b);
   });
-  function go(i) { S.step = Math.max(0, Math.min(4, i)); renderPanel(); var t = stepsEl.children[S.step]; if (t && t.scrollIntoView && stepsEl.scrollWidth > stepsEl.clientWidth) stepsEl.scrollTo({left: t.offsetLeft - 20, behavior: RM ? 'auto' : 'smooth'}); }
+  function go(i) { S.step = Math.max(0, Math.min(4, i)); renderPanel(); emit3d(); var t = stepsEl.children[S.step]; if (t && t.scrollIntoView && stepsEl.scrollWidth > stepsEl.clientWidth) stepsEl.scrollTo({left: t.offsetLeft - 20, behavior: RM ? 'auto' : 'smooth'}); }
   function nextBtn(label) { return '<div class="next"><button type="button" class="link" data-skip>Skip</button><button type="button" class="btn" data-next style="min-height:48px;padding:12px 22px">' + (label || 'Next') + '</button></div>'; }
   function renderPanel() {
     var h = '', i = S.step, c = COL[S.colour];
@@ -769,8 +776,9 @@ footer p{max-width:78ch}
   /* ======================= INIT ======================= */
   renderPanel(); update(); buildSpin();
   window.addEventListener('load', initExploded);
-  window.__pp = {S: S, update: update, go: go, setRy: setRy, setNight: function (v) { S.night = v; paintScene(); }};
+  window.__pp = {S: S, update: update, go: go, setRy: setRy, interact: interact, interactOnce: interactOnce, COL: COL, setNight: function (v) { S.night = v; paintScene(); }};
 })();
 </script>
+<script type="module" src="curb3d.js"></script>
 </body>
 </html>

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<!--
+  POST & PORCH - PREMIUM "BUILD YOUR CURB" PROTOTYPE
+  VERSION 2026-11-28 - build v0.1, archived at /v1/ (PREVIEW ONLY: not on Shopify, not live, nothing wired)
+  Devices: #1 Build Your Curb (configurator + Day/After dark), #3 Inside the Malone (scroll exploded view + drag-to-spin)
+  Prices/variant IDs: snapshot of postandporch.com/products.json on 2026-11-28. RE-CHECK BEFORE ANY LAUNCH.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build Your Curb | Post &amp; Porch (design preview)</title>
+<meta name="description" content="Design preview: build your curb with The Malone mailbox, a matching post, house numbers, a planter and a gooseneck light, then see it after dark.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F1E4D1">
+<link rel="icon" href="../img/pp-logo.svg">
+<link rel="preload" href="../fonts/crimson-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../img/plate-day.webp" type="image/webp" fetchpriority="high">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+@font-face{font-family:'Crimson Pro';font-style:normal;font-weight:400 600;font-display:swap;src:url('../fonts/crimson-pro-latin.woff2') format('woff2')}
+@font-face{font-family:'Switzer';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/switzer-400.woff2') format('woff2')}
+@font-face{font-family:'Switzer';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/switzer-600.woff2') format('woff2')}
+
+/* Tokens: Post & Porch Brand Guidelines Interim (Crimson Pro + Switzer). White/Morning Sun foundation, Iron Ore for the one action. */
+:root{
+  --white:#FFFFFF; --morning-sun:#F1E4D1; --iron-ore:#434341; --dried-thyme:#7D7F72; --balanced-beige:#BCB3A4; --nomadic:#C3B19D;
+  --ink:#434341; --ink-soft:#5E5C5A; --line:#E3DACB; --bg:#FFFFFF; --warm:#F1E4D1;
+  --font-display:'Crimson Pro',Georgia,serif; --font-body:'Switzer',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  --gutter:20px; --radius:14px;
+  --shadow:0 4px 24px rgba(67,67,65,.08),0 1px 3px rgba(67,67,65,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;margin:0 0 .4em;color:var(--ink);letter-spacing:-.005em}
+p{margin:0 0 1em}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
+.eyebrow{font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px}
+.ico{width:1.25em;height:1.25em;vertical-align:-.25em;flex:0 0 auto}
+.ico path[opacity]{opacity:.28}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--iron-ore);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 26px;border:0;border-radius:999px;background:var(--iron-ore);color:#fff;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;touch-action:manipulation;box-shadow:0 6px 18px rgba(67,67,65,.22);transition:transform .15s,box-shadow .15s,background-color .15s}
+.btn:hover{background:#343332}
+.btn:active{transform:scale(.97)}
+.btn--block{width:100%}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;height:54px}
+.top img{height:22px;width:auto}
+.top__note{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* hero + device 1 */
+.hero{background:linear-gradient(180deg,var(--warm) 0,#fff 62%);padding-bottom:36px}
+.chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12.5px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-bottom:10px}
+.chip .stars{color:var(--iron-ore);letter-spacing:1px}
+.hero h1{font-size:clamp(30px,8vw,52px);line-height:1.02;margin:0 0 8px}
+.hero__sub{display:none;font-size:15px;color:var(--ink-soft);margin:0 0 14px;max-width:46ch}
+@media(min-width:600px){.hero__sub{display:block}}
+.build{display:grid;gap:14px}
+@media(min-width:900px){
+  .build{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
+  .hero{padding-top:12px}
+}
+/* scene: everything is positioned in cqw so the scene scales as one image */
+.scene{position:relative;container-type:inline-size;aspect-ratio:1/1;width:100%;max-width:640px;border-radius:var(--radius);overflow:hidden;background:#c9c4bb;box-shadow:var(--shadow);isolation:isolate}
+.scene>*{position:absolute}
+.scene .plate{inset:0;width:100%;height:100%;object-fit:cover;transition:filter .7s}
+.scene .tint{inset:0;background:linear-gradient(#0a142c,#14213f);mix-blend-mode:multiply;opacity:0;transition:opacity .7s;pointer-events:none}
+.scene.night .tint{opacity:.86}
+.obj{transition:filter .7s,opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.scene.night .obj{filter:brightness(.38) saturate(.7)}
+.scene.night.lit .obj--mb{filter:brightness(.92) saturate(.95)}
+.scene.night.lit .obj--pl{filter:brightness(.6) saturate(.85)}
+.lamp{left:8cqw;top:15cqw;width:18cqw;opacity:0;transform:translateY(-3cqw)}
+.lamp.on{opacity:1;transform:none}
+.glow{inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .7s}
+.scene.night.lit .glow{opacity:1}
+.glow--wall{background:radial-gradient(ellipse 22cqw 26cqw at 21cqw 33cqw,rgba(255,208,140,.9),rgba(255,190,110,.35) 45%,rgba(255,190,110,0) 75%)}
+.glow--spill{background:radial-gradient(ellipse 30cqw 34cqw at 34cqw 55cqw,rgba(255,206,138,.42),rgba(255,206,138,0) 72%)}
+.glow--ground{background:radial-gradient(ellipse 22cqw 6cqw at 36cqw 90cqw,rgba(255,206,138,.42),rgba(255,206,138,0) 75%)}
+.oldpost{left:31.6cqw;top:55cqw;width:5.6cqw;height:35cqw;background:linear-gradient(90deg,#7b6451,#9a8068 45%,#6c5746);border-radius:.4cqw;transition:opacity .4s,transform .5s}
+.oldpost.off{opacity:0;transform:translateY(3cqw)}
+.mb{left:24cqw;top:47cqw;width:20cqw;--bh:10.1cqw}
+.mb img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .3s}
+.mb img.on{opacity:1}
+.mb .boxes{position:relative;height:var(--bh)}
+.mb .posts{position:absolute;left:0;top:calc(var(--bh) - .35cqw);width:100%;height:calc(43cqw - var(--bh));transform-origin:50% 0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .35s;z-index:0}
+.mb .posts.off{transform:scaleY(0);opacity:0}
+.mb .posts img{left:var(--px);width:var(--pw);height:100%;top:0}
+.mb .boxes{z-index:1}
+.nums{position:absolute;left:calc(var(--seam) * 100% + 5%);top:6%;width:calc((1 - var(--seam)) * 100% - 12%);height:78%;display:flex;align-items:center;justify-content:center;font:500 5.4cqw/1 var(--font-body);letter-spacing:.2cqw;transform:skewY(-3deg) scaleX(.72);transform-origin:50% 50%;z-index:2;transition:opacity .5s,text-shadow .6s,color .3s;font-variant-numeric:tabular-nums;pointer-events:none}
+.nums.silver{color:#e4e5e7;text-shadow:0 .15cqw .2cqw rgba(0,0,0,.35)}
+.nums.brass{color:#c3a266;text-shadow:0 .15cqw .2cqw rgba(0,0,0,.35)}
+.scene.night .nums{opacity:.28}
+.scene.night.lit .nums{opacity:1}
+.scene.night.lit .nums.silver{text-shadow:0 0 1.4cqw rgba(255,214,150,.95),0 0 .4cqw rgba(255,235,200,.9)}
+.scene.night.lit .nums.brass{text-shadow:0 0 1.4cqw rgba(255,196,110,.95),0 0 .4cqw rgba(255,226,170,.9)}
+.planter{left:50cqw;top:65.5cqw;width:15cqw;opacity:0;transform:translateY(-4cqw)}
+.planter.on{opacity:1;transform:none}
+.scene .shadow-pl{left:49cqw;top:87.5cqw;width:17cqw;height:3cqw;background:radial-gradient(ellipse at center,rgba(0,0,0,.35),rgba(0,0,0,0) 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.scene .shadow-pl.on{opacity:1}
+.scene .shadow-mb{left:27cqw;top:88.5cqw;width:16cqw;height:3cqw;background:radial-gradient(ellipse at center,rgba(0,0,0,.4),rgba(0,0,0,0) 70%);pointer-events:none}
+.tot{right:10px;bottom:10px;background:rgba(255,255,255,.9);color:var(--ink);border-radius:999px;padding:6px 14px;display:flex;align-items:baseline;gap:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(0,0,0,.2);z-index:5}
+.tot span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink-soft)}
+.tot b{font:500 24px/1 var(--font-display);font-variant-numeric:tabular-nums}
+.badge{left:10px;bottom:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#fff;background:rgba(40,40,38,.62);padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.dn{right:10px;top:10px;display:flex;background:rgba(255,255,255,.88);border-radius:999px;padding:3px;gap:2px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:5}
+.dn button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.dn button[aria-pressed="true"]{background:var(--iron-ore);color:#fff}
+.dn.hint button[aria-pressed="false"]{animation:nudge 1.6s ease-in-out 3}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(67,67,65,0)}50%{box-shadow:0 0 0 6px rgba(67,67,65,.22)}}
+
+/* controls */
+.panel-wrap{display:grid;gap:12px;min-width:0}
+.steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter) * -1);padding:2px var(--gutter);touch-action:pan-x pan-y;scroll-snap-type:x proximity;scroll-padding-left:var(--gutter)}
+.steps::-webkit-scrollbar{display:none}
+@media(min-width:900px){.steps{margin:0;padding:2px 0;flex-wrap:wrap;overflow:visible}}
+.step{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;cursor:pointer;scroll-snap-align:start;touch-action:manipulation}
+.step b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--warm);font-size:13px}
+.step[aria-selected="true"]{border-color:var(--iron-ore);background:var(--iron-ore);color:#fff}
+.step[aria-selected="true"] b{background:#fff;color:var(--iron-ore)}
+.step.done b{background:var(--iron-ore);color:#fff}
+.step.done[aria-selected="true"] b{background:#fff;color:var(--iron-ore)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);min-height:132px}
+.panel h2{font-size:22px;margin:0 0 4px}
+.panel .hint{font-size:14px;color:var(--ink-soft);margin:0 0 12px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0;touch-action:manipulation;transition:transform .15s}
+.sw:active{transform:scale(.92)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--iron-ore)}
+.cname{font-weight:600;margin:10px 0 0;font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{min-height:56px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;justify-content:center;gap:2px;font-weight:600;font-size:15px}
+.opt small{font-weight:400;color:var(--ink-soft);font-size:13px}
+.opt[aria-pressed="true"]{border-color:var(--iron-ore);box-shadow:inset 0 0 0 1px var(--iron-ore);background:var(--warm)}
+.numrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.numin{width:132px;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:500 22px var(--font-body);letter-spacing:.12em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.fin{display:flex;gap:8px}
+.fin .opt{min-height:52px;flex-direction:row;align-items:center;gap:8px;padding:0 14px}
+.dot{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.18)}
+.next{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.link{background:none;border:0;padding:10px 4px;min-height:44px;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
+.note{font-size:13px;color:var(--ink-soft);margin:10px 0 0}
+.sum{background:var(--iron-ore);color:#fff;border-radius:var(--radius);padding:14px 16px 16px;box-shadow:var(--shadow)}
+.sum__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sum__lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.sum__total{font:500 40px/1 var(--font-display);font-variant-numeric:tabular-nums}
+.sum__save{margin:8px 0 12px;font-size:14px;min-height:42px;opacity:.95}
+.sum__save strong{font-variant-numeric:tabular-nums;font-weight:600}
+.sum .btn{background:#fff;color:var(--iron-ore);box-shadow:none}
+.sum .btn:hover{background:var(--warm)}
+.sum details{margin-top:10px;font-size:13px}
+.sum summary{cursor:pointer;min-height:44px;display:flex;align-items:center;opacity:.85}
+.lines{list-style:none;margin:0 0 6px;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid rgba(255,255,255,.18)}
+.lines s{opacity:.6;margin-left:6px}
+.sum__fine{font-size:12px;opacity:.8;margin:8px 0 0}
+
+/* sticky mobile cta (after the hero) */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(255,255,255,.86);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.sticky.show{transform:none}
+.sticky__p{font:500 22px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.sticky__p span{display:block;font:600 11px var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.sticky .btn{min-height:48px;padding:12px 22px}
+@media(min-width:900px){.sticky{display:none}}
+
+/* device 3: inside the malone */
+.inside{background:var(--warm);position:relative}
+.inside .xstage{padding-top:22px}
+.inside h2{font-size:clamp(28px,7vw,44px);line-height:1.05;margin:0 0 6px}
+.inside .xsub{color:var(--ink-soft);font-size:15px;margin:0 0 6px}
+.anim .xwrap{height:250svh}
+.anim .xstage{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding-bottom:84px;overflow:hidden}
+@media(min-width:900px){.anim .xstage{padding-bottom:24px}}
+.xmodel-box{position:relative;display:grid;place-items:center;min-height:0}
+.xmodel{position:relative;container-type:inline-size;width:min(74vw,330px,52svh);aspect-ratio:1/1.32}
+@media(min-width:900px){.xmodel{width:min(36vw,420px,62svh)}}
+.xl{position:absolute;display:block;transition:opacity .3s,filter .3s;will-change:transform}
+.xl-body{left:14cqw;top:27.6cqw;width:72cqw;height:auto}
+.xl-door{left:14cqw;top:27.6cqw;width:32.2cqw;height:auto}
+.xl-flag{left:51.5cqw;top:28.6cqw;width:16cqw;height:auto}
+.xl-post{left:41.5cqw;top:63.7cqw;width:20cqw;height:38cqw}
+.xl-nums{left:52cqw;top:36cqw;width:30cqw;text-align:center;font:500 11cqw/1 var(--font-body);color:#e4e5e7;-webkit-text-stroke:.5cqw #5e6165;paint-order:stroke fill;letter-spacing:.4cqw;transform-origin:50% 50%}
+.xchip{position:absolute;margin:0;width:31cqw;opacity:0;transform:scale(.6)}
+.xchip img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(67,67,65,.25)}
+.xchip figcaption{margin-top:6px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.xchip-lock{left:0;top:1cqw}
+.xchip-wood{right:0;bottom:5cqw}
+.xl.dim,.xchip.dim{opacity:.35}
+.xcall{background:#fff;border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);min-height:132px}
+.xcall h3{font-size:22px;margin:0 0 4px}
+.xcall p{margin:0;font-size:15px;color:var(--ink-soft)}
+.xdots{display:flex;gap:6px;margin-bottom:8px}
+.xdots i{width:22px;height:4px;border-radius:2px;background:var(--line);transition:background .2s}
+.xdots i.on{background:var(--iron-ore)}
+.xlist{display:none;list-style:none;margin:20px 0 0;padding:0;gap:12px}
+.static .xlist{display:grid}
+.static .xcall,.static .xdots{display:none}
+.xlist li{background:#fff;border-radius:12px;padding:12px 14px}
+.xlist h3{font-size:19px;margin:0 0 2px}
+.xlist p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+.static .xl-door{transform:translate(-118%,33%) rotate(-8deg)}
+.static .xl-flag{transform:translateY(-180%)}
+.static .xl-post{transform:translateY(60%)}
+.static .xl-nums{transform:translate(70%,-80%)}
+.static .xchip{opacity:1;transform:none}
+.static .xstage{position:static;height:auto;padding-bottom:20px}
+.static .xmodel-box{padding:20px 0 10px}
+
+.spin{padding:30px 0 10px}
+.spin h3{font-size:26px}
+.spin__card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 10px 14px}
+.spin__stage{position:relative;height:300px;perspective:900px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden;border-radius:10px;background:linear-gradient(#f7f2ea,#ece2d2)}
+.spin__stage:active{cursor:grabbing}
+.cube{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-9deg) rotateY(var(--ry,-32deg))}
+.cube .f{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-size:100% 100%;background-repeat:no-repeat}
+.spin__ctl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.spin__ctl button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:600;font-size:14px;cursor:pointer;touch-action:manipulation}
+.spin__hint{font-size:13px;color:var(--ink-soft);display:flex;align-items:center;gap:6px}
+.spin__cap{font-size:12px;color:var(--ink-soft);margin:8px 2px 0}
+
+.pk{padding:34px 0 8px}
+.pk h3{font-size:26px}
+.qgrid{display:grid;gap:12px;margin-top:12px}
+@media(min-width:720px){.qgrid{grid-template-columns:repeat(2,1fr)}}
+.q{background:#fff;border-radius:12px;padding:16px;box-shadow:var(--shadow);margin:0}
+.q blockquote{margin:0 0 8px;font:500 19px/1.35 var(--font-display)}
+.q cite{font-style:normal;font-size:13px;color:var(--ink-soft)}
+
+/* sections */
+section.pad{padding:52px 0}
+@media(min-width:900px){section.pad{padding:84px 0}}
+.proof h2,.guar h2,.faq h2,.final h2{font-size:clamp(28px,6vw,40px)}
+.rgrid{display:grid;gap:12px}
+@media(min-width:760px){.rgrid{grid-template-columns:repeat(3,1fr)}}
+.rev{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin:0}
+.rev .stars{color:var(--iron-ore);letter-spacing:2px;font-size:14px}
+.rev blockquote{margin:6px 0 8px;font:500 19px/1.35 var(--font-display)}
+.rev cite{font-style:normal;font-size:13px;color:var(--ink-soft)}
+.photos{display:grid;gap:12px;margin-top:16px}
+@media(min-width:760px){.photos{grid-template-columns:1fr 1fr}}
+.photos img{border-radius:var(--radius);width:100%;aspect-ratio:1/1;object-fit:cover}
+.mats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;font-weight:600}
+.guar{background:var(--warm)}
+.gg{display:grid;gap:14px;margin-top:12px}
+@media(min-width:760px){.gg{grid-template-columns:repeat(3,1fr)}}
+.gi{background:#fff;border-radius:12px;padding:16px}
+.gi .ico{width:28px;height:28px;color:var(--iron-ore);margin-bottom:6px}
+.gi h3{font-size:20px;margin:0 0 2px}
+.gi p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+details.faqi{border-bottom:1px solid var(--line)}
+details.faqi summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;list-style:none}
+details.faqi summary::-webkit-details-marker{display:none}
+details.faqi summary::after{content:"+";font-size:22px;font-weight:400}
+details.faqi[open] summary::after{content:"\2212"}
+details.faqi p{margin:0 0 16px;color:var(--ink-soft);font-size:15px;max-width:62ch}
+.final{background:var(--iron-ore);color:#fff;text-align:center}
+.final h2{color:#fff}
+.final p{color:rgba(255,255,255,.85)}
+.final .btn{background:#fff;color:var(--iron-ore);box-shadow:none}
+.final__t{font:500 44px/1 var(--font-display);margin:6px 0 14px;font-variant-numeric:tabular-nums}
+footer{padding:28px 0 110px;font-size:12.5px;color:var(--ink-soft)}
+footer p{max-width:78ch}
+.toast{position:fixed;left:12px;right:12px;bottom:84px;z-index:80;background:#222;color:#fff;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.45;word-break:break-all;display:none}
+.toast.on{display:block}
+.toast b{display:block;margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+
+/* reveal with a no-content-hidden failsafe */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-sun" viewBox="0 0 256 256"><g fill="currentColor"><path d="M184 128a56 56 0 1 1-56-56a56 56 0 0 1 56 56" opacity=".2"/><path d="M120 40V16a8 8 0 0 1 16 0v24a8 8 0 0 1-16 0m72 88a64 64 0 1 1-64-64a64.07 64.07 0 0 1 64 64m-16 0a48 48 0 1 0-48 48a48.05 48.05 0 0 0 48-48M58.34 69.66a8 8 0 0 0 11.32-11.32l-16-16a8 8 0 0 0-11.32 11.32Zm0 116.68l-16 16a8 8 0 0 0 11.32 11.32l16-16a8 8 0 0 0-11.32-11.32M192 72a8 8 0 0 0 5.66-2.34l16-16a8 8 0 0 0-11.32-11.32l-16 16A8 8 0 0 0 192 72m5.66 114.34a8 8 0 0 0-11.32 11.32l16 16a8 8 0 0 0 11.32-11.32ZM48 128a8 8 0 0 0-8-8H16a8 8 0 0 0 0 16h24a8 8 0 0 0 8-8m80 80a8 8 0 0 0-8 8v24a8 8 0 0 0 16 0v-24a8 8 0 0 0-8-8m112-88h-24a8 8 0 0 0 0 16h24a8 8 0 0 0 0-16"/></g></symbol>
+<symbol id="i-moon-stars" viewBox="0 0 256 256"><g fill="currentColor"><path d="M210.69 158.18A88 88 0 1 1 97.82 45.31A96.08 96.08 0 0 0 192 160a97 97 0 0 0 18.69-1.82" opacity=".2"/><path d="M240 96a8 8 0 0 1-8 8h-16v16a8 8 0 0 1-16 0v-16h-16a8 8 0 0 1 0-16h16V72a8 8 0 0 1 16 0v16h16a8 8 0 0 1 8 8m-96-40h8v8a8 8 0 0 0 16 0v-8h8a8 8 0 0 0 0-16h-8v-8a8 8 0 0 0-16 0v8h-8a8 8 0 0 0 0 16m72.77 97a8 8 0 0 1 1.43 8A96 96 0 1 1 95.07 37.8a8 8 0 0 1 10.6 9.06a88.07 88.07 0 0 0 103.47 103.47a8 8 0 0 1 7.63 2.67m-19.39 14.88c-1.79.09-3.59.14-5.38.14A104.11 104.11 0 0 1 88 64c0-1.79 0-3.59.14-5.38a80 80 0 1 0 109.24 109.24Z"/></g></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 256 256"><g fill="currentColor"><path d="m216 128l-72 72V56Z" opacity=".2"/><path d="m221.66 122.34l-72-72A8 8 0 0 0 136 56v64H40a8 8 0 0 0 0 16h96v64a8 8 0 0 0 13.66 5.66l72-72a8 8 0 0 0 0-11.32M152 180.69V75.31L204.69 128Z"/></g></symbol>
+<symbol id="i-arrows-left-right" viewBox="0 0 256 256"><g fill="currentColor"><path d="M208 80v96H48V80Z" opacity=".2"/><path d="m213.66 181.66l-32 32a8 8 0 0 1-11.32-11.32L188.69 184H48a8 8 0 0 1 0-16h140.69l-18.35-18.34a8 8 0 0 1 11.32-11.32l32 32a8 8 0 0 1 0 11.32m-139.32-64a8 8 0 0 0 11.32-11.32L67.31 88H208a8 8 0 0 0 0-16H67.31l18.35-18.34a8 8 0 0 0-11.32-11.32l-32 32a8 8 0 0 0 0 11.32Z"/></g></symbol>
+<symbol id="i-package" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128 129.09V232a8 8 0 0 1-3.84-1l-88-48.18a8 8 0 0 1-4.16-7V80.18a8 8 0 0 1 .7-3.25Z" opacity=".2"/><path d="m223.68 66.15l-88-48.15a15.88 15.88 0 0 0-15.36 0l-88 48.17a16 16 0 0 0-8.32 14v95.64a16 16 0 0 0 8.32 14l88 48.17a15.88 15.88 0 0 0 15.36 0l88-48.17a16 16 0 0 0 8.32-14V80.18a16 16 0 0 0-8.32-14.03M128 32l80.34 44l-29.77 16.3l-80.35-44Zm0 88L47.66 76l33.9-18.56l80.34 44ZM40 90l80 43.78v85.79l-80-43.75Zm176 85.78l-80 43.79v-85.75l32-17.51V152a8 8 0 0 0 16 0v-44.45L216 90v85.77Z"/></g></symbol>
+<symbol id="i-arrows-clockwise" viewBox="0 0 256 256"><g fill="currentColor"><path d="M216 128a88 88 0 1 1-88-88a88 88 0 0 1 88 88" opacity=".2"/><path d="M224 48v48a8 8 0 0 1-8 8h-48a8 8 0 0 1 0-16h28.69l-14.63-14.63a79.56 79.56 0 0 0-56.13-23.43h-.45a79.52 79.52 0 0 0-55.89 22.77a8 8 0 0 1-11.18-11.44a96 96 0 0 1 135 .79L208 76.69V48a8 8 0 0 1 16 0m-37.59 135.29a80 80 0 0 1-112.47-.66L59.31 168H88a8 8 0 0 0 0-16H40a8 8 0 0 0-8 8v48a8 8 0 0 0 16 0v-28.69l14.63 14.63A95.43 95.43 0 0 0 130 222.06h.53a95.36 95.36 0 0 0 67.07-27.33a8 8 0 0 0-11.18-11.44Z"/></g></symbol>
+<symbol id="i-credit-card" viewBox="0 0 256 256"><g fill="currentColor"><path d="M232 96v96a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V96Z" opacity=".2"/><path d="M224 48H32a16 16 0 0 0-16 16v128a16 16 0 0 0 16 16h192a16 16 0 0 0 16-16V64a16 16 0 0 0-16-16m0 16v24H32V64Zm0 128H32v-88h192zm-16-24a8 8 0 0 1-8 8h-32a8 8 0 0 1 0-16h32a8 8 0 0 1 8 8m-64 0a8 8 0 0 1-8 8h-16a8 8 0 0 1 0-16h16a8 8 0 0 1 8 8"/></g></symbol>
+<symbol id="i-shield-check" viewBox="0 0 256 256"><g fill="currentColor"><path d="M216 56v56c0 96-88 120-88 120s-88-24-88-120V56a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8" opacity=".2"/><path d="M208 40H48a16 16 0 0 0-16 16v56c0 52.72 25.52 84.67 46.93 102.19c23.06 18.86 46 25.26 47 25.53a8 8 0 0 0 4.2 0c1-.27 23.91-6.67 47-25.53C198.48 196.67 224 164.72 224 112V56a16 16 0 0 0-16-16m0 72c0 37.07-13.66 67.16-40.6 89.42a129.3 129.3 0 0 1-39.4 22.2a128.3 128.3 0 0 1-38.92-21.81C61.82 179.51 48 149.3 48 112V56h160ZM82.34 141.66a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 11.32l-56 56a8 8 0 0 1-11.32 0Z"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 256 256"><g fill="currentColor"><path d="M232 56v144a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h176a16 16 0 0 1 16 16" opacity=".2"/><path d="m205.66 85.66l-96 96a8 8 0 0 1-11.32 0l-40-40a8 8 0 0 1 11.32-11.32L104 164.69l90.34-90.35a8 8 0 0 1 11.32 11.32"/></g></symbol>
+<symbol id="i-caret-left" viewBox="0 0 256 256"><g fill="currentColor"><path d="M160 48v160l-80-80Z" opacity=".2"/><path d="M163.06 40.61a8 8 0 0 0-8.72 1.73l-80 80a8 8 0 0 0 0 11.32l80 80A8 8 0 0 0 168 208V48a8 8 0 0 0-4.94-7.39M152 188.69L91.31 128L152 67.31Z"/></g></symbol>
+<symbol id="i-caret-right" viewBox="0 0 256 256"><g fill="currentColor"><path d="m176 128l-80 80V48Z" opacity=".2"/><path d="m181.66 122.34l-80-80A8 8 0 0 0 88 48v160a8 8 0 0 0 13.66 5.66l80-80a8 8 0 0 0 0-11.32M104 188.69V67.31L164.69 128Z"/></g></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 256 256"><g fill="currentColor"><path d="M208 104a79.86 79.86 0 0 1-30.59 62.92A24.29 24.29 0 0 0 168 186v6a8 8 0 0 1-8 8H96a8 8 0 0 1-8-8v-6a24.11 24.11 0 0 0-9.3-19A79.87 79.87 0 0 1 48 104.45C47.76 61.09 82.72 25 126.07 24A80 80 0 0 1 208 104" opacity=".2"/><path d="M176 232a8 8 0 0 1-8 8H88a8 8 0 0 1 0-16h80a8 8 0 0 1 8 8m40-128a87.55 87.55 0 0 1-33.64 69.21A16.24 16.24 0 0 0 176 186v6a16 16 0 0 1-16 16H96a16 16 0 0 1-16-16v-6a16 16 0 0 0-6.23-12.66A87.59 87.59 0 0 1 40 104.49C39.74 56.83 78.26 17.14 125.88 16A88 88 0 0 1 216 104m-16 0a72 72 0 0 0-73.74-72c-39 .92-70.47 33.39-70.26 72.39a71.65 71.65 0 0 0 27.64 56.3A32 32 0 0 1 96 186v6h64v-6a32.15 32.15 0 0 1 12.47-25.35A71.65 71.65 0 0 0 200 104m-16.11-9.34a57.6 57.6 0 0 0-46.56-46.55a8 8 0 0 0-2.66 15.78c16.57 2.79 30.63 16.85 33.44 33.45A8 8 0 0 0 176 104a9 9 0 0 0 1.35-.11a8 8 0 0 0 6.54-9.23"/></g></symbol>
+<symbol id="i-plant" viewBox="0 0 256 256"><g fill="currentColor"><path d="M138.54 149.46C106.62 96.25 149.18 43.05 239.63 48.37c5.37 90.45-47.88 133.02-101.09 101.09M16.26 88.26c-3.8 64.61 34.21 95 72.21 72.21c22.8-38-7.6-76.01-72.21-72.21" opacity=".2"/><path d="M247.63 47.89a8 8 0 0 0-7.52-7.52c-51.76-3-93.32 12.74-111.18 42.22c-11.8 19.48-11.78 43.16-.16 65.74a71.4 71.4 0 0 0-14.17 26.95L98.33 159c7.82-16.33 7.52-33.36-1-47.49C84.09 89.73 53.62 78 15.79 80.27a8 8 0 0 0-7.52 7.52c-2.23 37.83 9.46 68.3 31.25 81.5A45.8 45.8 0 0 0 63.44 176A54.6 54.6 0 0 0 87 170.33l25 25V224a8 8 0 0 0 16 0v-29.49a55.6 55.6 0 0 1 12.27-35a73.9 73.9 0 0 0 33.31 8.4a60.9 60.9 0 0 0 31.83-8.86c29.48-17.84 45.26-59.4 42.22-111.16M86.06 146.74l-24.41-24.4a8 8 0 0 0-11.31 11.31l24.41 24.41c-9.61 3.18-18.93 2.39-26.94-2.46C32.47 146.31 23.79 124.32 24 96c28.31-.25 50.31 8.47 59.6 23.81c4.85 8.01 5.64 17.33 2.46 26.93m111.06-1.36c-13.4 8.11-29.15 8.73-45.15 2l53.69-53.7a8 8 0 0 0-11.31-11.32L140.65 136c-6.76-16-6.15-31.76 2-45.15c13.94-23 47-35.8 89.33-34.83c.96 42.32-11.84 75.42-34.86 89.36"/></g></symbol>
+<symbol id="i-star" viewBox="0 0 256 256"><g fill="currentColor"><path d="m229.06 108.79l-48.7 42l14.88 62.79a8.4 8.4 0 0 1-12.52 9.17L128 189.09l-54.72 33.65a8.4 8.4 0 0 1-12.52-9.17l14.88-62.79l-48.7-42A8.46 8.46 0 0 1 31.73 94l63.91-5.2l24.62-59.6a8.36 8.36 0 0 1 15.48 0l24.62 59.6l63.91 5.2a8.46 8.46 0 0 1 4.79 14.79" opacity=".2"/><path d="M239.18 97.26A16.38 16.38 0 0 0 224.92 86l-59-4.76l-22.78-55.09a16.36 16.36 0 0 0-30.27 0L90.11 81.23L31.08 86a16.46 16.46 0 0 0-9.37 28.86l45 38.83L53 211.75a16.38 16.38 0 0 0 24.5 17.82l50.5-31.08l50.53 31.08A16.4 16.4 0 0 0 203 211.75l-13.76-58.07l45-38.83a16.43 16.43 0 0 0 4.94-17.59m-15.34 5.47l-48.7 42a8 8 0 0 0-2.56 7.91l14.88 62.8a.37.37 0 0 1-.17.48c-.18.14-.23.11-.38 0l-54.72-33.65a8 8 0 0 0-8.38 0l-54.72 33.67c-.15.09-.19.12-.38 0a.37.37 0 0 1-.17-.48l14.88-62.8a8 8 0 0 0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16a8 8 0 0 0 6.72-4.94l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153 91.86a8 8 0 0 0 6.75 4.92l63.92 5.16c.15 0 .24 0 .33.29s0 .4-.16.5"/></g></symbol>
+</svg>
+
+<header class="wrap top">
+  <img src="../img/pp-logo.svg" alt="Post &amp; Porch" width="242" height="39">
+  <span class="top__note">Design preview</span>
+</header>
+
+<main>
+<!-- ============ HERO + DEVICE 1: BUILD YOUR CURB ============ -->
+<section class="hero" id="build" data-section="hero_build">
+  <div class="wrap">
+    <span class="chip"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>4.8 &middot; 800+ Malone reviews &middot; Made in Utah</span></span>
+    <h1>Build your curb. Then turn the light on.</h1>
+    <p class="hero__sub">Pick your Malone mailbox, add the post, your numbers, a planter and a light. See the whole front of your house come together, by day and after dark.</p>
+
+    <div class="build">
+      <div class="scene" id="scene" aria-label="Preview of your curb">
+        <img class="plate" id="plate" src="../img/plate-day.webp" width="900" height="900" alt="A brick house front with a blue door, used as a preview backdrop" fetchpriority="high">
+        <div class="tint"></div>
+        <div class="glow glow--wall"></div>
+        <img class="obj lamp" id="lamp" src="../img/lamp.webp" width="420" height="407" alt="" aria-hidden="true">
+        <div class="oldpost obj" id="oldpost"></div>
+        <div class="shadow-mb"></div>
+        <div class="mb obj obj--mb" id="mb">
+          <div class="boxes" id="boxes"></div>
+          <div class="posts off" id="posts"></div>
+          <span class="nums silver" id="nums" aria-hidden="true"></span>
+        </div>
+        <div class="shadow-pl" id="shpl"></div>
+        <img class="obj obj--pl planter" id="planter" src="../img/planter.webp" width="560" height="841" alt="" aria-hidden="true">
+        <div class="glow glow--spill"></div>
+        <div class="glow glow--ground"></div>
+        <div class="dn" id="dn" role="group" aria-label="Time of day">
+          <button type="button" data-time="day" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>Day</button>
+          <button type="button" data-time="night" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-moon-stars"/></svg>After dark</button>
+        </div>
+        <span class="badge">Design preview</span>
+        <div class="tot" aria-hidden="true"><span>Your look</span><b id="total4">$154</b></div>
+      </div>
+
+      <div class="panel-wrap">
+        <div class="steps" role="tablist" aria-label="Build steps" id="steps"></div>
+        <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+        <div class="sum" id="sum">
+          <div class="sum__row"><span class="sum__lbl">Your look</span><span class="sum__total" id="total">$154</span></div>
+          <p class="sum__save" id="save"></p>
+          <a class="btn btn--block" id="cta-main" href="#add" data-cta-location="build_main">Add the whole look <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <details>
+            <summary>What&rsquo;s in your look</summary>
+            <ul class="lines" id="lines"></ul>
+          </details>
+          <p class="sum__fine">Free 30-day exchanges &middot; Made to order in Woods Cross, Utah &middot; Shop Pay financing available</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEVICE 3: INSIDE THE MALONE ============ -->
+<section class="inside" id="inside" data-section="inside_malone" aria-labelledby="inside-h">
+  <div class="wrap">
+    <div class="xwrap" id="xwrap">
+      <div class="xstage" id="xstage">
+        <header>
+          <p class="eyebrow">Inside the Malone</p>
+          <h2 id="inside-h">Open it up. See why it feels different.</h2>
+          <p class="xsub" id="xsub">Scroll to take a Malone apart, then put it back together.</p>
+        </header>
+        <div class="xmodel-box">
+          <div class="xmodel" id="xmodel" role="img" aria-label="The Malone mailbox separating into its parts: steel body, package door, flag, numbers and mounting post">
+            <img class="xl xl-post" id="xl-post" src="../img/mb-black-post.webp" alt="" width="178" height="791">
+            <img class="xl xl-body" id="xl-body" src="../img/ex-black-body.webp" alt="" width="640" height="324">
+            <img class="xl xl-door" id="xl-door" src="../img/ex-black-door.webp" alt="" width="287" height="324">
+            <img class="xl xl-flag" id="xl-flag" src="../img/ex-flag.webp" alt="" width="142" height="70">
+            <span class="xl xl-nums" id="xl-nums" aria-hidden="true">214</span>
+            <figure class="xchip xchip-lock" id="chip-lock"><img src="../img/chip-lock.webp" alt="" width="320" height="320" loading="lazy"><figcaption>Key lock</figcaption></figure>
+            <figure class="xchip xchip-wood" id="chip-wood"><img src="../img/chip-wood.webp" alt="" width="320" height="320" loading="lazy"><figcaption>Wood door</figcaption></figure>
+          </div>
+        </div>
+        <div class="xcall" id="xcall">
+          <div class="xdots" id="xdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3 id="xt">Steel body</h3>
+          <p id="xp">14-gauge steel with a powder-coat finish, made to order in Woods Cross, Utah.</p>
+        </div>
+        <ol class="xlist" id="xlist"></ol>
+      </div>
+    </div>
+
+    <div class="spin" id="spin" data-section="spin_360">
+      <p class="eyebrow">Take a closer look</p>
+      <h3>Drag to spin it.</h3>
+      <div class="spin__card">
+        <div class="spin__stage" id="spinstage" role="group" aria-label="Rotatable model of the Malone mailbox. Drag sideways, or use the arrow buttons.">
+          <div class="cube" id="cube"></div>
+        </div>
+        <div class="spin__ctl">
+          <button type="button" id="rotl" aria-label="Rotate left"><svg class="ico" aria-hidden="true"><use href="#i-caret-left"/></svg></button>
+          <span class="spin__hint"><svg class="ico" aria-hidden="true"><use href="#i-arrows-left-right"/></svg>Drag sideways</span>
+          <button type="button" id="rotr" aria-label="Rotate right"><svg class="ico" aria-hidden="true"><use href="#i-caret-right"/></svg></button>
+        </div>
+        <p class="spin__cap">Illustrative 3D model built from product photography. It follows the colour you picked above. Real photos are further down the page.</p>
+      </div>
+    </div>
+
+    <div class="pk" data-section="package_quotes">
+      <p class="eyebrow">Packages</p>
+      <h3>Delivered inside, not left on the porch.</h3>
+      <div class="qgrid">
+        <figure class="q"><blockquote>&ldquo;Most of the parcels that had to be left at the door now fit in my mailbox.&rdquo;</blockquote><cite>Tom, Large Corten Steel Malone</cite></figure>
+        <figure class="q"><blockquote>&ldquo;Large Size helps to receive packages from USPS instead of leaving exposed at front door.&rdquo;</blockquote><cite>John M., Large Malone</cite></figure>
+        <figure class="q"><blockquote>&ldquo;My postman loves this new mailbox. He said it accommodates most packages and saves him a trip to the door.&rdquo;</blockquote><cite>Carol S., Large Brown Malone</cite></figure>
+        <figure class="q"><blockquote>&ldquo;The majority of our packages and mail for our farming operations fit in the mailbox.&rdquo;</blockquote><cite>Large Malone with wood door, two years in</cite></figure>
+      </div>
+      <p class="note">Customer reviews from postandporch.com, shared as written. These customers chose the Large size. The Regular fits small packages.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="pad proof" id="proof" data-section="proof">
+  <div class="wrap">
+    <p class="eyebrow rv">What homeowners say</p>
+    <h2 class="rv">4.8 stars from 800+ reviews of The Malone.</h2>
+    <div class="rgrid">
+      <figure class="rev rv"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Didn&rsquo;t realize how ugly our old mailbox was until we installed this beauty.&rdquo;</blockquote><cite>Homeowner review</cite></figure>
+      <figure class="rev rv"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Beast of a mailbox. Sturdy, durable, pristine.&rdquo;</blockquote><cite>Homeowner review</cite></figure>
+      <figure class="rev rv"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>&ldquo;Easy install. Installing on Christmas Eve, took about an hour after buying anchors.&rdquo;</blockquote><cite>Homeowner review</cite></figure>
+    </div>
+    <div class="photos">
+      <img class="rv" src="../img/proof-malone.webp" width="900" height="900" loading="lazy" decoding="async" alt="The Malone in black with gold house numbers">
+      <img class="rv" src="../img/proof-light.webp" width="900" height="900" loading="lazy" decoding="async" alt="Two Legacy gooseneck barn lights flanking a blue front door on a brick home">
+    </div>
+    <ul class="mats rv">
+      <li>14-gauge steel</li><li>Powder-coated finish</li><li>Made in Utah</li><li>Hand-finished in Woods Cross</li>
+    </ul>
+  </div>
+</section>
+
+<section class="pad guar" id="guarantee" data-section="guarantee">
+  <div class="wrap">
+    <h2 class="rv">Get it right, or we make it right.</h2>
+    <div class="gg">
+      <div class="gi rv"><svg class="ico" aria-hidden="true"><use href="#i-arrows-clockwise"/></svg><h3>Free 30-day exchanges</h3><p>Not the right fit or finish? Exchange it within 30 days.</p></div>
+      <div class="gi rv"><svg class="ico" aria-hidden="true"><use href="#i-credit-card"/></svg><h3>Shop Pay financing</h3><p>Split your look into payments at checkout.</p></div>
+      <div class="gi rv"><svg class="ico" aria-hidden="true"><use href="#i-package"/></svg><h3>Package protection</h3><p>Covered by Redo if your order is lost or damaged in transit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad faq" id="faq" data-section="faq">
+  <div class="wrap">
+    <h2>Zero-surprise answers.</h2>
+    <details class="faqi" data-question="whats_in_kit"><summary>What&rsquo;s the Curb Kit?</summary><p>The Malone mailbox (Regular size), a matching metal post in the same finish, and up to five 4-inch magnetic house numbers in silver or brass, in one order. The kit comes in Black, Brown, Corten Steel and White.</p></details>
+    <details class="faqi" data-question="install"><summary>How does it install?</summary><p>The post slides over a wooden 4x4 set in the ground, or bolts to concrete through the four holes in the base. Then bolt on the mailbox and snap on the numbers. The 4x4 or concrete anchors aren&rsquo;t included.</p></details>
+    <details class="faqi" data-question="own_post"><summary>I already have a post. Is this for me?</summary><p>Choose &ldquo;Mailbox only&rdquo; in step 2. To mount a Malone on a post you already have, add the $40 mailbox bracket adapter.</p></details>
+    <details class="faqi" data-question="large"><summary>Can I get the Large size?</summary><p>This builder shows the Regular. For the Large, build it on The Malone page and add your post and numbers there.</p></details>
+    <details class="faqi" data-question="boxes"><summary>Will it all arrive together?</summary><p>Mailbox, post and numbers can ship in more than one box and may arrive a day apart. Most orders ship in 3&ndash;7 days from our shop in Woods Cross, Utah; the current window shows at checkout.</p></details>
+    <details class="faqi" data-question="corten"><summary>What is Corten Steel?</summary><p>Corten arrives as raw steel and rusts in naturally to a patina over time. Many customers share their own progress photos.</p></details>
+  </div>
+</section>
+
+<section class="pad final" id="final" data-section="final_cta">
+  <div class="wrap">
+    <h2>Your whole look, in one order.</h2>
+    <div class="final__t" id="total2">$154</div>
+    <a class="btn" id="cta-final" href="#add" data-cta-location="final">Add the whole look <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    <p style="margin-top:12px;font-size:14px"><a href="#build" id="backtop" style="color:#fff;display:inline-block;padding:12px 8px;min-height:44px">Change something</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Design preview.</strong> This is an unpublished prototype. The house and curb scene is a design preview: the brick house backdrop is AI-generated and the products are composited from real Post &amp; Porch product photography. The 3D spin model is an illustration built from those photos. Actual color, size and finish may vary. Prices, variants and availability are set on postandporch.com at checkout.</p>
+    <p>Post &amp; Porch &middot; 1273 S. Redwood Rd. Unit 1, Woods Cross, UT 84087</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="sticky__p"><span>Your look</span><b id="total3">$154</b></div>
+  <a class="btn" id="cta-sticky" href="#add" data-cta-location="sticky">Add the whole look</a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  /* ======================= CONFIG ======================= */
+  var PREVIEW = true;              // true: "Add the whole look" shows the cart URL instead of navigating (nothing is wired live)
+  var SHOW_LIST_SAVINGS = false;   // open question for Danny: also show savings vs list price (see README)
+  var STORE = 'https://postandporch.com';
+  var LP_VERSION = 'premium-curb-v1';
+  var AB_ATTR = 'lp_ab_premium_curb'; // Shopify cart attribute -> order note attribute (existing lp_ab_ convention)
+
+  /* ======================= CATALOG (snapshot of /products.json, 2026-11-28; re-check before launch) =======================
+     price/cmp in dollars. mb = The Malone Regular variant; post = Metal Mailbox Post variant; kit = Malone Curb Kit variant. */
+  var COL = {
+    black:  {name:'Black',  hex:'#2b2b2b', steel:'#3f4346', bh:.506, seam:.4479, px:.3822, pw:.278, dr:.886, mb:40367514648611, post:39644328525859, kit:44136153841699},
+    white:  {name:'White',  hex:'#f4f3f1', steel:'#f0eff2', bh:.497, seam:.4248, px:.3905, pw:.2743, dr:.855, mb:40367515041827, post:39644328591395, kit:44136153940003},
+    grey:   {name:'Grey',   hex:'#a1a1a1', steel:'#a1a1a1', bh:.502, seam:.4444, px:.3793, pw:.2759, dr:.885, mb:40483541876771, post:39644328558627, kit:0},
+    brown:  {name:'Brown',  hex:'#544d42', steel:'#544d42', bh:.506, seam:.4479, px:.3822, pw:.278, dr:.886, mb:40367515828259, post:39644328624163, kit:44136153874467},
+    corten: {name:'Corten Steel', hex:'#895539', steel:'#895539', bh:.488, seam:.4037, px:.3813, pw:.2766, dr:.827, mb:40367516942371, post:40478912872483, kit:44136153907235},
+    blue:   {name:'Blue',   hex:'#35475f', steel:'#35475f', bh:.439, seam:.4936, px:.3905, pw:.2743, dr:1.124, mb:43972310073379, bundle:40775533363235, bundleNote:'with white post', kit:0},
+    green:  {name:'Green',  hex:'#476a53', steel:'#476a53', bh:.445, seam:.493, px:.3949, pw:.2497, dr:1.109, mb:43972310695971, bundle:40774752731171, bundleNote:'with black post', kit:0}
+  };
+  var ORDER = ['black','white','grey','brown','corten','blue','green'];
+  var P = { mb:{price:154,cmp:342}, post:{price:150,cmp:360}, kit:{price:276,cmp:429}, bundle:{price:259}, planter:{id:39867322531875,price:135,cmp:255}, lamp:{id:40860890464291,price:70,cmp:150} };
+  var NUM = { // magnetic-numbers, Wasatch. price per digit $19, list $26
+    silver:{1:44117618556963,2:44117618589731,3:44117618622499,4:44117618655267,5:44117618688035},
+    brass: {1:44117618720803,2:44117618753571,3:44117618786339,4:44117618819107,5:44117618851875}
+  };
+  var NUM_PRICE = 19, NUM_CMP = 26;
+
+  /* ======================= HELPERS ======================= */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  window.__lpEvents = [];
+  function track(name, props) {
+    props = props || {}; props.lp_version = LP_VERSION;
+    window.__lpEvents.push({e: name, p: props});
+    try { console.debug('[lp]', name, props); } catch (e) {}
+    try { if (window.posthog && typeof window.posthog.capture === 'function') window.posthog.capture(name, props); } catch (e) {}
+  }
+  function interact(device, action, extra) { var p = {device: device, action: action}; for (var k in (extra || {})) p[k] = extra[k]; track('premium_device_interact', p); }
+  var seenAct = {};
+  function interactOnce(device, action, extra) { var k = device + ':' + action; if (seenAct[k]) return; seenAct[k] = 1; interact(device, action, extra); }
+
+  /* ======================= STATE + PRICING ======================= */
+  var S = {step: 0, colour: 'black', post: false, nums: '', finish: 'silver', planter: false, lamp: false, night: false};
+  function digits() { return S.nums.replace(/\D/g, '').slice(0, 5); }
+
+  function compute() {
+    var c = COL[S.colour], n = digits().length, lines = [], items = [], sep = 0, kit = false, saving = 0, nudge = '';
+    var kitOk = !!c.kit && S.post && n > 0;
+    var numPrice = n * NUM_PRICE;
+    if (kitOk) {
+      kit = true;
+      lines.push({t: 'Malone Curb Kit: mailbox, matching post and ' + n + ' number' + (n > 1 ? 's' : '') + ' (kit includes up to 5)', price: P.kit.price, cmp: P.kit.cmp});
+      items.push({id: c.kit, q: 1});
+      sep = P.mb.price + P.post.price + numPrice; saving = sep - P.kit.price;
+    } else {
+      if (c.bundle && S.post) {
+        lines.push({t: 'The Malone, ' + c.name + ', Regular ' + c.bundleNote, price: P.bundle.price});
+        items.push({id: c.bundle, q: 1});
+      } else {
+        lines.push({t: 'The Malone, ' + c.name + ', Regular', price: P.mb.price, cmp: P.mb.cmp});
+        items.push({id: c.mb, q: 1});
+        if (S.post) { lines.push({t: 'Metal mailbox post, ' + (c.name === 'Corten Steel' ? 'Corten Steel' : c.name), price: P.post.price, cmp: P.post.cmp}); items.push({id: c.post, q: 1}); }
+      }
+      if (n > 0) { lines.push({t: 'Magnetic house numbers, ' + n + ' (' + S.finish + ')', price: numPrice, cmp: n * NUM_CMP}); items.push({id: NUM[S.finish][n], q: 1}); }
+      if (c.kit && S.post && n === 0) nudge = 'Add your house numbers and the Curb Kit price applies: ' + money(P.kit.price) + ' for all three. The mailbox and post alone are ' + money(P.mb.price + P.post.price) + '.';
+      else if (c.kit && !S.post) nudge = 'Add the matching post and numbers for the Curb Kit price.';
+      else if (!c.kit) nudge = 'The Curb Kit comes in Black, Brown, Corten Steel and White.';
+    }
+    if (S.planter) { lines.push({t: 'Serene planter, Black, Medium', price: P.planter.price, cmp: P.planter.cmp}); items.push({id: P.planter.id, q: 1}); }
+    if (S.lamp) { lines.push({t: 'Legacy Gooseneck barn light, Black, 11 in. arm, 8 in. shade', price: P.lamp.price, cmp: P.lamp.cmp}); items.push({id: P.lamp.id, q: 1}); }
+    var total = lines.reduce(function (a, l) { return a + l.price; }, 0);
+    var list = lines.reduce(function (a, l) { return a + (l.cmp || l.price); }, 0);
+    return {lines: lines, items: items, total: total, kit: kit, saving: saving, nudge: nudge, list: list};
+  }
+  function cartUrl(r) {
+    var path = r.items.map(function (i) { return i.id + ':' + i.q; }).join(',');
+    return STORE + '/cart/' + path + '?attributes[' + AB_ATTR + ']=variant&attributes[lp_premium_look]=' + encodeURIComponent(S.colour + (S.post ? '+post' : '') + (digits() ? '+nums' : '') + (S.planter ? '+planter' : '') + (S.lamp ? '+lamp' : ''));
+  }
+
+  /* ======================= SCENE ======================= */
+  var scene = $('#scene'), boxesEl = $('#boxes'), postsEl = $('#posts'), numsEl = $('#nums');
+  var mb = $('#mb');
+  ORDER.forEach(function (k) {
+    var b = new Image(); b.src = '../img/mb-' + k + '-box.webp'; b.alt = ''; b.width = 640; b.height = Math.round(COL[k].bh * 640); b.dataset.k = k; b.decoding = 'async'; boxesEl.appendChild(b);
+    var p = new Image(); p.src = '../img/mb-' + k + '-post.webp'; p.alt = ''; p.dataset.k = k; p.decoding = 'async'; p.style.setProperty('--px', (COL[k].px * 100) + '%'); p.style.setProperty('--pw', (COL[k].pw * 100) + '%'); postsEl.appendChild(p);
+  });
+  function paintScene() {
+    var c = COL[S.colour];
+    $$('img', boxesEl).concat($$('img', postsEl)).forEach(function (im) { im.classList.toggle('on', im.dataset.k === S.colour); });
+    mb.style.setProperty('--bh', (c.bh * 20) + 'cqw');
+    mb.style.setProperty('--seam', c.seam);
+    postsEl.classList.toggle('off', !S.post);
+    $('#oldpost').classList.toggle('off', S.post);
+    var d = digits();
+    numsEl.textContent = d; numsEl.style.display = d ? '' : 'none';
+    numsEl.className = 'nums ' + S.finish;
+    $('#planter').classList.toggle('on', S.planter); $('#shpl').classList.toggle('on', S.planter);
+    $('#lamp').classList.toggle('on', S.lamp);
+    scene.classList.toggle('lit', S.lamp);
+    scene.classList.toggle('night', S.night);
+    $$('#dn button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.time === 'night') === S.night)); });
+    var dn = $('#dn'); dn.classList.toggle('hint', S.lamp && !S.night);
+  }
+
+  /* ======================= PANEL ======================= */
+  var STEPS = ['Colour', 'Post', 'Numbers', 'Planter', 'Light'];
+  var stepsEl = $('#steps'), panel = $('#panel');
+  STEPS.forEach(function (n, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'step'; b.setAttribute('role', 'tab'); b.dataset.i = i;
+    b.innerHTML = '<b>' + (i + 1) + '</b>' + n; b.addEventListener('click', function () { go(i); interact('build_curb', 'step_tab', {step: n.toLowerCase()}); }); stepsEl.appendChild(b);
+  });
+  function go(i) { S.step = Math.max(0, Math.min(4, i)); renderPanel(); var t = stepsEl.children[S.step]; if (t && t.scrollIntoView && stepsEl.scrollWidth > stepsEl.clientWidth) stepsEl.scrollTo({left: t.offsetLeft - 20, behavior: RM ? 'auto' : 'smooth'}); }
+  function nextBtn(label) { return '<div class="next"><button type="button" class="link" data-skip>Skip</button><button type="button" class="btn" data-next style="min-height:48px;padding:12px 22px">' + (label || 'Next') + '</button></div>'; }
+  function renderPanel() {
+    var h = '', i = S.step, c = COL[S.colour];
+    if (i === 0) {
+      h = '<h2>Choose your Malone</h2><p class="hint">Steel, powder-coated, made in Utah. Tap a colour.</p><div class="swatches">' + ORDER.map(function (k) { return '<button type="button" class="sw" data-c="' + k + '" aria-pressed="' + (k === S.colour) + '" aria-label="' + COL[k].name + '" style="background:' + COL[k].hex + '"></button>'; }).join('') + '</div><p class="cname">' + c.name + ' &middot; Regular size</p>' + nextBtn('Next: post').replace('<button type="button" class="link" data-skip>Skip</button>', '<span></span>');
+    } else if (i === 1) {
+      h = '<h2>Add the matching post</h2><p class="hint">Same finish, bolts straight to the mailbox.</p><div class="seg"><button type="button" class="opt" data-post="0" aria-pressed="' + !S.post + '">Mailbox only<small>Keep your current post</small></button><button type="button" class="opt" data-post="1" aria-pressed="' + S.post + '">Mailbox + post<small>' + (c.kit ? 'Curb Kit pricing' : (c.bundle ? 'Bundle ' + money(P.bundle.price) : '+' + money(P.post.price))) + '</small></button></div>' + (S.post ? '' : '<p class="note">Mounting on a post you already have? Add the $40 bracket adapter.</p>') + nextBtn('Next: numbers').replace('<button type="button" class="link" data-skip>Skip</button>', '<span></span>');
+    } else if (i === 2) {
+      h = '<h2>Your house numbers</h2><p class="hint">Type your number. 4-inch magnetic numbers, up to five.</p><div class="numrow"><input class="numin" id="numin" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="e.g. 214" aria-label="House number" value="' + digits() + '"><div class="fin" role="group" aria-label="Finish"><button type="button" class="opt" data-f="silver" aria-pressed="' + (S.finish === 'silver') + '"><span class="dot" style="background:#dfe0e2"></span>Silver</button><button type="button" class="opt" data-f="brass" aria-pressed="' + (S.finish === 'brass') + '"><span class="dot" style="background:#c3a266"></span>Brass</button></div></div>' + nextBtn('Next: planter');
+    } else if (i === 3) {
+      h = '<h2>Add a Serene planter</h2><p class="hint">Fiberglass and polyresin blend, built-in drainage. Shown in Black, Medium.</p><div class="seg"><button type="button" class="opt" data-pl="0" aria-pressed="' + !S.planter + '">No planter</button><button type="button" class="opt" data-pl="1" aria-pressed="' + S.planter + '">Serene planter<small>+' + money(P.planter.price) + '</small></button></div>' + nextBtn('Next: light').replace('<button type="button" class="link" data-skip>Skip</button>', '<span></span>');
+    } else {
+      h = '<h2>Light the way</h2><p class="hint">A Legacy Gooseneck barn light. Add it, then flip to After dark.</p><div class="seg"><button type="button" class="opt" data-lp="0" aria-pressed="' + !S.lamp + '">No light</button><button type="button" class="opt" data-lp="1" aria-pressed="' + S.lamp + '">Gooseneck light<small>+' + money(P.lamp.price) + '</small></button></div><p class="note">Shown in Black, 11 in. arm, 8 in. shade. Other sizes and colors are on the product page.</p>';
+    }
+    panel.innerHTML = h;
+    $$('.step').forEach(function (b, k) { b.setAttribute('aria-selected', String(k === S.step)); b.classList.toggle('done', k !== S.step && stepDone(k)); });
+  }
+  function stepDone(k) { return k === 0 ? true : k === 1 ? S.post : k === 2 ? !!digits() : k === 3 ? S.planter : S.lamp; }
+
+  panel.addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.c) { S.colour = t.dataset.c; interact('build_curb', 'select_colour', {value: S.colour}); update(); renderPanel(); buildSpin(); paintInside(); }
+    else if (t.dataset.post !== undefined) { S.post = t.dataset.post === '1'; interact('build_curb', 'toggle_post', {value: S.post}); update(); renderPanel(); }
+    else if (t.dataset.f) { S.finish = t.dataset.f; interact('build_curb', 'select_finish', {value: S.finish}); update(); renderPanel(); }
+    else if (t.dataset.pl !== undefined) { S.planter = t.dataset.pl === '1'; interact('build_curb', 'toggle_planter', {value: S.planter}); update(); renderPanel(); }
+    else if (t.dataset.lp !== undefined) { S.lamp = t.dataset.lp === '1'; interact('build_curb', 'toggle_light', {value: S.lamp}); update(); renderPanel(); }
+    else if (t.hasAttribute('data-next') || t.hasAttribute('data-skip')) { interact('build_curb', t.hasAttribute('data-skip') ? 'skip_step' : 'next_step', {step: STEPS[S.step].toLowerCase()}); go(S.step + 1); }
+  });
+  panel.addEventListener('input', function (e) {
+    if (e.target.id === 'numin') { S.nums = e.target.value.replace(/\D/g, '').slice(0, 5); e.target.value = S.nums; interactOnce('build_curb', 'type_numbers'); update(); }
+  });
+  $('#dn').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; S.night = b.dataset.time === 'night'; interact('build_curb', 'toggle_time', {value: S.night ? 'night' : 'day', light: S.lamp}); paintScene();
+  });
+
+  /* ======================= TOTALS (animated number roll) ======================= */
+  var shown = {v: null}, rollTween;
+  function setTotals(v) { var s = money(v); $('#total').textContent = s; $('#total2').textContent = s; $('#total3').textContent = s; $('#total4').textContent = s; }
+  function roll(to) {
+    if (shown.v === null || RM || !window.gsap) { shown.v = to; setTotals(to); return; }
+    if (rollTween) rollTween.kill();
+    rollTween = gsap.to(shown, {v: to, duration: .7, ease: 'power2.out', onUpdate: function () { setTotals(shown.v); }, onComplete: function () { shown.v = to; setTotals(to); }});
+  }
+  var lastR;
+  function update() {
+    paintScene(); if (typeof buildSpin === 'function' && cube) buildSpin();
+    var r = compute(); lastR = r; roll(r.total);
+    var sv = $('#save');
+    if (r.kit) sv.innerHTML = 'Curb Kit price applied. You save <strong>' + money(r.saving) + '</strong> vs. buying the pieces separately today.';
+    else sv.textContent = r.nudge;
+    if (SHOW_LIST_SAVINGS && r.list > r.total) sv.innerHTML += ' Sale price vs. list: <strong>' + money(r.list - r.total) + '</strong>.';
+    $('#lines').innerHTML = r.lines.map(function (l) { return '<li><span>' + l.t + '</span><span>' + money(l.price) + (l.cmp ? '<s>' + money(l.cmp) + '</s>' : '') + '</span></li>'; }).join('');
+    var url = cartUrl(r);
+    ['#cta-main', '#cta-final', '#cta-sticky'].forEach(function (s) { var a = $(s); a.setAttribute('data-cart-url', url); });
+    window.__lpCart = {url: url, items: r.items, total: r.total};
+  }
+  function onCta(e) {
+    var a = e.target.closest('a[data-cart-url]'); if (!a) return;
+    track('lp_cta_clicked', {cta_location: a.getAttribute('data-cta-location'), total: lastR.total, kit: lastR.kit, items: lastR.items.length});
+    if (PREVIEW) {
+      e.preventDefault();
+      var t = $('#toast'); t.innerHTML = '<b>Preview: not wired live. Would go to</b>' + a.getAttribute('data-cart-url'); t.classList.add('on'); clearTimeout(onCta.t); onCta.t = setTimeout(function () { t.classList.remove('on'); }, 9000);
+    } else { a.href = a.getAttribute('data-cart-url'); }
+  }
+  document.addEventListener('click', onCta);
+  $('#backtop').addEventListener('click', function () { interact('build_curb', 'change_something'); });
+
+  /* ======================= STICKY CTA (after the hero) ======================= */
+  var sticky = $('#sticky');
+  if ('IntersectionObserver' in window) {
+    var visMain = true, visFinal = false;
+    var sync = function () { sticky.classList.toggle('show', !visMain && !visFinal && window.scrollY > 300); };
+    new IntersectionObserver(function (en) { visMain = en[0].isIntersecting; sync(); }, {threshold: 0}).observe($('#cta-main'));
+    new IntersectionObserver(function (en) { visFinal = en[0].isIntersecting; sync(); }, {threshold: 0}).observe($('#cta-final'));
+    window.addEventListener('scroll', sync, {passive: true});
+  }
+
+  /* ======================= DEVICE 3: EXPLODED VIEW ======================= */
+  var PARTS = [
+    {t: 'Steel body', p: '14-gauge steel with a powder-coat finish, made to order in Woods Cross, Utah.', hi: ['body']},
+    {t: 'Package door', p: 'The door opens all the way, so deliveries go inside instead of sitting on the porch. The interior fits small packages; the Large is built for bigger ones.', hi: ['door']},
+    {t: 'Key lock', p: 'Want it locked? The Malone Locking Mailbox has a built-in key lock (Large size).', hi: ['lock']},
+    {t: 'Wood door option', p: 'A sublimated wood-grain door adds warmth without the upkeep. It is a $25 upgrade.', hi: ['wood']},
+    {t: 'Mounting', p: 'The post slides over a wooden 4x4 set in the ground, or bolts to concrete through the four holes in the base. The mailbox bolts to the post with the included hardware.', hi: ['post']}
+  ];
+  var xmap = {body: '#xl-body', door: '#xl-door', lock: '#chip-lock', wood: '#chip-wood', post: '#xl-post'};
+  var xdots = $$('#xdots i'), xt = $('#xt'), xp = $('#xp'), curPart = -1;
+  $('#xlist').innerHTML = PARTS.map(function (p) { return '<li><h3>' + p.t + '</h3><p>' + p.p + '</p></li>'; }).join('');
+  function paintInside() {
+    $('#xl-body').src = '../img/ex-' + S.colour + '-body.webp'; $('#xl-door').src = '../img/ex-' + S.colour + '-door.webp';
+    $('#xl-post').src = '../img/mb-' + S.colour + '-post.webp';
+    var c = COL[S.colour], W = 72;
+    var body = $('#xl-body'); body.style.top = '27.6cqw';
+    $('#xl-door').style.width = (c.seam * W) + 'cqw';
+    $('#xl-post').style.left = (14 + c.px * W) + 'cqw'; $('#xl-post').style.width = (c.pw * W) + 'cqw'; $('#xl-post').style.top = (27.6 + c.bh * W - .4) + 'cqw';
+    $('#xl-flag').style.left = (14 + .5212 * W * (640 / 640)) + 'cqw';
+    $('#xl-nums').textContent = digits() || '214';
+  }
+  function setPart(i) {
+    if (i === curPart) return; curPart = i;
+    var p = PARTS[i]; xt.textContent = p.t; xp.textContent = p.p;
+    xdots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    var key = p.hi[0];
+        interactOnce('inside_malone', 'part_' + key);
+  }
+  var wrapX = $('#xwrap');
+  function staticMode() { document.documentElement.classList.remove('anim'); wrapX.classList.add('static'); $('#xsub').textContent = 'Five parts, one steel mailbox.'; paintInside(); }
+  function initExploded() {
+    paintInside();
+    if (RM || !window.gsap || !window.ScrollTrigger) { staticMode(); return; }
+    gsap.registerPlugin(ScrollTrigger);
+    document.documentElement.classList.add('anim');
+    var tl = gsap.timeline({defaults: {ease: 'power2.inOut'}});
+    tl.to('#xl-door', {xPercent: -118, yPercent: 33, rotation: -8, duration: 1}, 0.1)
+      .to('#xl-flag', {yPercent: -180, duration: 1}, 0.1)
+      .to('#xl-post', {yPercent: 60, duration: 1}, 0.1)
+      .to('#xl-nums', {xPercent: 70, yPercent: -80, duration: 1}, 0.1)
+      .to('#chip-lock', {autoAlpha: 1, scale: 1, duration: .5}, 1.6)
+      .to('#chip-wood', {autoAlpha: 1, scale: 1, duration: .5}, 2.1)
+      .to({}, {duration: .1}, 3.4)
+      .to(['#chip-lock', '#chip-wood'], {autoAlpha: 0, scale: .6, duration: .4}, 3.3)
+      .to(['#xl-door', '#xl-flag', '#xl-post', '#xl-nums'], {xPercent: 0, yPercent: 0, rotation: 0, duration: 1}, 3.5);
+    var TL = 4.5;
+    ScrollTrigger.create({trigger: '#xwrap', start: 'top top', end: 'bottom bottom', scrub: .6, animation: tl,
+      onUpdate: function (st) { var t = st.progress * TL; setPart(t < 1.0 ? 0 : t < 1.6 ? 1 : t < 2.1 ? 2 : t < 2.7 ? 3 : 4); }});
+    setPart(0);
+  }
+
+  /* ======================= DEVICE 3b: DRAG TO SPIN ======================= */
+  var cube = $('#cube'), ry = -32, vel = 0, dragging = false, lastX = 0, raf = 0;
+  function buildSpin() {
+    var c = COL[S.colour], Wf = 104, H = Math.round(Wf / c.dr), L = Math.round(Wf * 2.3), Pw = 30, Ph = 150;
+    var door = '../img/ex-' + S.colour + '-door.webp', side = '../img/tex-' + S.colour + '-side.webp', post = '../img/mb-' + S.colour + '-post.webp';
+    var steel = c.steel, dark = 'linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18)),';
+    var f = function (st, css, inner) { return '<div class="f" style="' + st + '">' + (inner || '') + '</div>'; };
+    var pz = Math.round(L * .1);
+    cube.innerHTML =
+      f('width:' + Wf + 'px;height:' + H + 'px;left:' + (-Wf / 2) + 'px;top:' + (-H / 2) + 'px;transform:translateZ(' + (L / 2) + 'px);background-image:url(' + door + ');background-color:' + steel) +
+      f('width:' + Wf + 'px;height:' + H + 'px;left:' + (-Wf / 2) + 'px;top:' + (-H / 2) + 'px;transform:rotateY(180deg) translateZ(' + (L / 2) + 'px);background:' + steel + ';box-shadow:inset 0 0 30px rgba(0,0,0,.25)') +
+      f('width:' + L + 'px;height:' + H + 'px;left:' + (-L / 2) + 'px;top:' + (-H / 2) + 'px;transform:rotateY(90deg) translateZ(' + (Wf / 2) + 'px);background-image:url(' + side + ');background-color:' + steel, '', '<span style="position:absolute;left:44%;top:22%;width:44%;height:56%;display:flex;align-items:center;justify-content:center;font:500 30px/1 Switzer,sans-serif;color:' + (S.finish === 'brass' ? '#c3a266' : '#e4e5e7') + ';letter-spacing:2px">' + digits() + '</span>') +
+      f('width:' + L + 'px;height:' + H + 'px;left:' + (-L / 2) + 'px;top:' + (-H / 2) + 'px;transform:rotateY(-90deg) translateZ(' + (Wf / 2) + 'px);background:' + steel + ';box-shadow:inset 0 0 30px rgba(0,0,0,.25)') +
+      f('width:' + Wf + 'px;height:' + L + 'px;left:' + (-Wf / 2) + 'px;top:' + (-L / 2) + 'px;transform:rotateX(90deg) translateZ(' + (H / 2) + 'px);background:linear-gradient(' + steel + ',' + steel + ');filter:brightness(.92)') +
+      ['0', '90', '180', '270'].map(function (a) { return f('width:' + Pw + 'px;height:' + Ph + 'px;left:' + (-Pw / 2) + 'px;top:' + (H / 2 - 2) + 'px;transform:translateZ(' + pz + 'px) rotateY(' + a + 'deg) translateZ(' + (Pw / 2) + 'px);background:' + steel + ';filter:brightness(' + (a === '0' || a === '180' ? .95 : .72) + ')'); }).join('');
+    setRy(ry);
+  }
+  function setRy(v) { ry = v; cube.style.setProperty('--ry', ry + 'deg'); }
+  function tick() { if (!dragging && Math.abs(vel) > .05) { setRy(ry + vel); vel *= .93; raf = requestAnimationFrame(tick); } else raf = 0; }
+  var stage = $('#spinstage');
+  stage.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; vel = 0; try { stage.setPointerCapture(e.pointerId); } catch (x) {} interactOnce('inside_malone', 'spin_start'); });
+  stage.addEventListener('pointermove', function (e) { if (!dragging) return; var dx = e.clientX - lastX; lastX = e.clientX; vel = dx * .55; setRy(ry + dx * .55); });
+  function endDrag() { if (!dragging) return; dragging = false; if (!RM && !raf) raf = requestAnimationFrame(tick); }
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+  $('#rotl').addEventListener('click', function () { setRy(ry - 30); interactOnce('inside_malone', 'spin_button'); });
+  $('#rotr').addEventListener('click', function () { setRy(ry + 30); interactOnce('inside_malone', 'spin_button'); });
+
+  /* ======================= SECTION VIEWS + REVEAL (failsafe) ======================= */
+  track('lp_pageview', {});
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    var so = new IntersectionObserver(function (en) { en.forEach(function (x) { var id = x.target.getAttribute('data-section'); if (x.isIntersecting && !seen[id]) { seen[id] = 1; track('lp_section_viewed', {section_id: id}); } }); }, {threshold: .35});
+    $$('[data-section]').forEach(function (s) { so.observe(s); });
+    var ro = new IntersectionObserver(function (en, o) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); o.unobserve(x.target); } }); }, {threshold: .1, rootMargin: '0px 0px -40px 0px'});
+    $$('.rv').forEach(function (el) { ro.observe(el); });
+    setTimeout(function () { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }, 1500);
+  } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
+  $$('.faqi').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) track('lp_faq_opened', {question: d.getAttribute('data-question')}); }); });
+
+  /* ======================= INIT ======================= */
+  renderPanel(); update(); buildSpin();
+  window.addEventListener('load', initExploded);
+  window.__pp = {S: S, update: update, go: go, setRy: setRy, setNight: function (v) { S.night = v; paintScene(); }};
+})();
+</script>
+</body>
+</html>
