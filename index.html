@@ -860,6 +860,15 @@ footer p{max-width:78ch}
   $$('.faqi').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) track('lp_faq_opened', {question: d.getAttribute('data-question')}); }); });
 
   /* ======================= INIT ======================= */
+  // deep link from Find Your Style: ?look=<colour>&post=1&n=112&f=brass&pl=1&lp=1&from=<style>#build
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search), c = q.get('look'); if (!c || !COL[c]) return;
+      S.colour = c; S.post = q.get('post') === '1'; S.nums = (q.get('n') || '').replace(/\D/g, '').slice(0, 5);
+      S.finish = q.get('f') === 'brass' ? 'brass' : 'silver'; S.planter = q.get('pl') === '1'; S.lamp = q.get('lp') === '1';
+      interact('build_curb', 'deep_link', {from: q.get('from') || 'unknown', colour: c});
+    } catch (e) {}
+  })();
   renderPanel(); update(); buildSpin();
   window.addEventListener('load', initExploded);
   window.__pp = {S: S, update: update, go: go, setRy: setRy, interact: interact, interactOnce: interactOnce, COL: COL, setNight: function (v) { S.night = v; paintScene(); }};

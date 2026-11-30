@@ -1,0 +1,298 @@
+<!doctype html>
+<!--
+  Post & Porch: FIND YOUR STYLE (concept #2, the 11/28 "Match My House / street view" idea)
+  VERSION 2026-11-30 - v0.1 design preview. NOT live. noindex.
+  A swipeable street of six home styles, each with the Malone colourway + kit that suits it.
+  "Shop the look" card per house; "Make it mine" deep-links into Build Your Curb (../?look=...).
+  Scenes: Nano Banana Pro renders using the real Malone colour photos as reference (AI, not real customer homes).
+  Prices: mirror of Build Your Curb compute(), catalog snapshot 2026-11-28. Re-check before launch.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find Your Style | Post &amp; Porch (design preview)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/crimson-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../img/street/1-farmhouse-day.webp" as="image">
+<style>
+@font-face{font-family:'Crimson Pro';font-style:normal;font-weight:400 600;font-display:swap;src:url('../fonts/crimson-pro-latin.woff2') format('woff2')}
+@font-face{font-family:'Switzer';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/switzer-400.woff2') format('woff2')}
+@font-face{font-family:'Switzer';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/switzer-600.woff2') format('woff2')}
+:root{
+  --ink:#434341; --ink-soft:#5E5C5A; --line:#E3DACB; --warm:#F1E4D1; --beige:#BCB3A4; --night:#1d2230;
+  --font-display:'Crimson Pro',Georgia,serif; --font-body:'Switzer',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  --gutter:20px; --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:clip;transition:background .6s,color .6s}
+body.dark{background:var(--night);color:#ECE7DF}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;margin:0 0 .35em;letter-spacing:-.005em}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0 0 10px}
+
+.top{display:flex;align-items:center;justify-content:space-between;height:54px}
+.top img{height:22px;width:auto;transition:filter .6s}
+body.dark .top img{filter:invert(1) brightness(1.6)}
+.top__note{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+
+.intro{padding:14px 0 18px;background:linear-gradient(180deg,var(--warm),rgba(241,228,209,0) 100%)}
+body.dark .intro{background:none}
+.intro h1{font-size:clamp(34px,9vw,60px);line-height:1.02;max-width:14ch}
+.intro p{margin:0;max-width:44ch;opacity:.85}
+
+/* style picker chips */
+.pick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px var(--gutter) 4px;margin:0 calc(-1 * var(--gutter));scroll-padding:0 var(--gutter)}
+.pick::-webkit-scrollbar{display:none}
+.pick button{flex:0 0 auto;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600;cursor:pointer;touch-action:manipulation;transition:background .25s,color .25s,border-color .25s}
+.pick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+body.dark .pick button{background:transparent;border-color:rgba(255,255,255,.25)}
+body.dark .pick button[aria-pressed="true"]{background:#ECE7DF;color:var(--night);border-color:#ECE7DF}
+
+/* the street */
+.street{position:relative;margin-top:10px}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 7vw;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.house{flex:0 0 86vw;max-width:560px;scroll-snap-align:center;scroll-snap-stop:always;position:relative;margin:0;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:#cfc8bb;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.house__img{position:absolute;inset:0;transform:scale(var(--z,1.06));transition:transform .2s linear;will-change:transform}
+.house__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s ease}
+.house__img img.n{opacity:0}
+body.dark .house__img img.n{opacity:1}
+.house figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none}
+.house figcaption b{display:block;font-family:var(--font-display);font-weight:500;font-size:26px;line-height:1.1}
+.house figcaption span{font-size:13.5px;opacity:.92}
+.house__no{position:absolute;top:12px;left:12px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 10px}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.22;transition:opacity .3s,width .3s}
+.dots i.on{opacity:.9;width:20px;border-radius:4px}
+.dn{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+body.dark .dn{background:transparent;border-color:rgba(255,255,255,.25)}
+.dn button{min-height:36px;padding:6px 14px;border:0;border-radius:999px;background:none;font-size:13.5px;font-weight:600;cursor:pointer}
+.dn button[aria-pressed="true"]{background:var(--ink);color:#fff}
+body.dark .dn button[aria-pressed="true"]{background:#ECE7DF;color:var(--night)}
+.arrows{display:none}
+
+/* shop the look */
+.look{margin:22px 0 30px;border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;background:#fff;color:var(--ink)}
+.look__in{transition:opacity .25s ease,transform .25s ease}
+.look__in.swap{opacity:0;transform:translateY(6px)}
+.look h2{font-size:28px;line-height:1.1}
+.look .why{margin:0 0 14px;color:var(--ink-soft)}
+.look ul{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
+.look li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.look li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.look li s{font-weight:400;color:var(--ink-soft);margin-left:6px}
+.look .tot{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 4px}
+.look .tot b{font-family:var(--font-display);font-size:34px;font-weight:500;font-variant-numeric:tabular-nums}
+.look .save{font-size:13.5px;color:var(--ink-soft);margin:0 0 16px;min-height:1.2em}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 26px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;touch-action:manipulation;width:100%}
+.btn:active{transform:scale(.97)}
+.btn--ghost{background:none;color:var(--ink);border:1.5px solid var(--ink);margin-top:10px}
+.note{font-size:12.5px;color:var(--ink-soft);margin:14px 0 0}
+body.dark .note{color:rgba(236,231,223,.72)}
+.mine{font-size:13px;color:var(--ink-soft);text-align:center;margin:8px 0 0}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(var(--gutter),env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);color:var(--ink);transform:translateY(110%);transition:transform .35s ease}
+.sticky.show{transform:none}
+.sticky small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.sticky b{font-family:var(--font-display);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.sticky .btn{width:auto;min-height:46px;padding:10px 20px}
+
+.toast{position:fixed;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:30;background:#2b2b2a;color:#fff;border-radius:12px;padding:12px 14px;font-size:12.5px;word-break:break-all;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.toast b{display:block;word-break:normal;margin-bottom:4px}
+footer{padding:10px 0 110px;font-size:12.5px;opacity:.7}
+
+@media (min-width:900px){
+  .house{flex-basis:44vw}
+  .track{padding:0 28vw}
+  .arrows{display:flex;gap:8px}
+  .arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-size:18px}
+  .look{max-width:560px;margin-left:auto;margin-right:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .house__img{transform:none!important;transition:none}
+  .house__img img,.look__in,body,.sticky{transition:none}
+  .track{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <img src="../img/pp-logo.svg" alt="Post &amp; Porch" width="242" height="39">
+  <span class="top__note">Design preview</span>
+</header>
+
+<main>
+<section class="intro" data-section="fys_intro">
+  <div class="wrap">
+    <p class="eyebrow">Find your style</p>
+    <h1>Walk the street. Find your curb.</h1>
+    <p>Six homes, six ways to finish the front. Swipe down the street and pick the look closest to yours. We'll show you exactly what's in it.</p>
+    <div class="pick" id="pick" role="group" aria-label="Jump to a home style"></div>
+  </div>
+</section>
+
+<section class="street" aria-label="The street" data-section="fys_street">
+  <div class="track" id="track" tabindex="0" aria-roledescription="carousel"></div>
+  <div class="wrap bar">
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Previous house">&larr;</button><button type="button" id="next" aria-label="Next house">&rarr;</button></div>
+    <div class="dn" role="group" aria-label="Time of day"><button type="button" data-t="day" aria-pressed="true">Day</button><button type="button" data-t="dusk" aria-pressed="false">After dark</button></div>
+  </div>
+</section>
+
+<section class="wrap" data-section="fys_look">
+  <div class="look" id="look" aria-live="polite">
+    <div class="look__in" id="lookin"></div>
+  </div>
+  <p class="note">Homes shown are illustrations built from photos of the real Malone colours. Your house, your numbers.</p>
+</section>
+</main>
+
+<footer class="wrap">Post &amp; Porch &middot; Made to order in Woods Cross, Utah &middot; Design preview, not live</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div><small id="stname">This look</small><b id="sttot">$0</b></div>
+  <a class="btn" href="#" data-cart>Add the whole look</a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var PREVIEW = true, STORE = 'https://postandporch.com', LP_VERSION = 'find-your-style-v1';
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function track(name, props) { props = props || {}; props.lp_version = LP_VERSION; try { if (window.posthog && posthog.capture) posthog.capture(name, props); } catch (e) {} try { console.debug('[lp]', name, props); } catch (e) {} }
+  var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+
+  /* Lines mirror Build Your Curb compute() with the 2026-11-28 catalog snapshot. Re-check before launch. */
+  var KIT = {price: 276, cmp: 429}, PL = {id: 39867322531875, price: 135, cmp: 255, t: 'Serene planter, Black, Medium'}, LAMP = {id: 40860890464291, price: 70, cmp: 150, t: 'Legacy Gooseneck barn light, Black'};
+  var LOOKS = [
+    {k: 'farmhouse', name: 'Modern Farmhouse', sub: 'Black Malone, brass numbers', why: 'Black and brass, like the window frames and the metal roof. Clean by day, warm at night with the gooseneck on.',
+     c: 'black', n: '112', f: 'brass', pl: 1, lp: 1, lines: [{t: 'Malone Curb Kit, Black: mailbox, matching post, 3 numbers', p: KIT.price, cmp: KIT.cmp, id: 44136153841699}], kit: 1},
+    {k: 'craftsman', name: 'Craftsman', sub: 'Brown Malone, brass numbers', why: 'Brown steel sits quietly with a wood door, stone piers and sage siding. Nothing shouts.',
+     c: 'brown', n: '248', f: 'brass', pl: 1, lp: 0, lines: [{t: 'Malone Curb Kit, Brown: mailbox, matching post, 3 numbers', p: KIT.price, cmp: KIT.cmp, id: 44136153874467}], kit: 1},
+    {k: 'modern', name: 'Modern', sub: 'Corten Malone, silver numbers', why: 'The warm rust tone of Corten picks up the cedar and softens the concrete. The planter keeps it graphic.',
+     c: 'corten', n: '507', f: 'silver', pl: 1, lp: 0, lines: [{t: 'Malone Curb Kit, Corten Steel: mailbox, matching post, 3 numbers', p: KIT.price, cmp: KIT.cmp, id: 44136153907235}], kit: 1},
+    {k: 'colonial', name: 'Colonial', sub: 'White Malone, brass numbers', why: 'White to match the trim and the portico, brass to match the door hardware. Classic, and it stays that way.',
+     c: 'white', n: '31', f: 'brass', pl: 0, lp: 1, lines: [{t: 'Malone Curb Kit, White: mailbox, matching post, 2 numbers', p: KIT.price, cmp: KIT.cmp, id: 44136153940003}], kit: 1},
+    {k: 'newbuild', name: 'Utah New Build', sub: 'Grey Malone, silver numbers', why: 'Grey to match the stucco and stone, with a light over the garage. The new build, finished.',
+     c: 'grey', n: '1460', f: 'silver', pl: 1, lp: 1, lines: [{t: 'The Malone, Grey, Regular', p: 154, cmp: 342, id: 40483541876771}, {t: 'Metal mailbox post, Grey', p: 150, cmp: 360, id: 39644328558627}, {t: 'Magnetic house numbers, 4 (silver)', p: 76, cmp: 104, id: 44117618655267}], kit: 0},
+    {k: 'cottage', name: 'Cottage', sub: 'Green Malone on a black post', why: 'Forest green on a black post, brass numbers. It looks like the front door picked it.',
+     c: 'green', n: '86', f: 'brass', pl: 1, lp: 0, lines: [{t: 'The Malone, Green, Regular, with black post', p: 259, id: 40774752731171}, {t: 'Magnetic house numbers, 2 (brass)', p: 38, cmp: 52, id: 44117618753571}], kit: 0}
+  ];
+  LOOKS.forEach(function (L) {
+    if (L.pl) L.lines.push({t: PL.t, p: PL.price, cmp: PL.cmp, id: PL.id});
+    if (L.lp) L.lines.push({t: LAMP.t, p: LAMP.price, cmp: LAMP.cmp, id: LAMP.id});
+    L.total = L.lines.reduce(function (a, l) { return a + l.p; }, 0);
+  });
+
+  var track_ = document.getElementById('track'), dots = document.getElementById('dots'), pick = document.getElementById('pick');
+  var lookin = document.getElementById('lookin'), sticky = document.getElementById('sticky');
+  var cur = -1, dusk = false;
+
+  track_.innerHTML = LOOKS.map(function (L, i) {
+    var b = '../img/street/' + (i + 1) + '-' + L.k;
+    return '<figure class="house" data-i="' + i + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of 6: ' + L.name + '">' +
+      '<div class="house__img"><img src="' + b + '-day.webp" alt="' + L.name + ' home with a ' + L.sub.toLowerCase() + ' at the curb" width="1000" height="1250"' + (i ? ' loading="lazy"' : '') + ' decoding="async">' +
+      '<img class="n" data-src="' + b + '-night.webp" alt="" width="1000" height="1250" decoding="async"></div>' +
+      '<span class="house__no">No. ' + L.n + '</span><figcaption><b>' + L.name + '</b><span>' + L.sub + ' &middot; ' + money(L.total) + '</span></figcaption></figure>';
+  }).join('');
+  dots.innerHTML = LOOKS.map(function () { return '<i></i>'; }).join('');
+  pick.innerHTML = LOOKS.map(function (L, i) { return '<button type="button" data-go="' + i + '" aria-pressed="false">' + L.name + '</button>'; }).join('');
+  var houses = [].slice.call(track_.children);
+
+  function cartUrl(L) {
+    return STORE + '/cart/' + L.lines.map(function (l) { return l.id + ':1'; }).join(',') + '?attributes[lp_ab_find_style]=variant&attributes[lp_style_look]=' + L.k;
+  }
+  function deep(L) {
+    return '../?look=' + L.c + '&post=1&n=' + L.n + '&f=' + L.f + '&pl=' + L.pl + '&lp=' + L.lp + '&from=' + L.k + '#build';
+  }
+  function render(i) {
+    var L = LOOKS[i], list = L.lines.reduce(function (a, l) { return a + (l.cmp || l.p); }, 0);
+    var sep = 154 + 150 + L.n.length * 19;
+    var save = L.kit ? 'Curb Kit price applied. You save ' + money(sep - KIT.price) + ' vs. buying the mailbox, post and numbers separately.' : (list > L.total ? 'You save ' + money(list - L.total) + ' against list prices.' : '');
+    lookin.innerHTML = '<p class="eyebrow">Shop the look &middot; House ' + (i + 1) + ' of 6</p><h2>The ' + L.name + ' look</h2><p class="why">' + L.why + '</p>' +
+      '<ul>' + L.lines.map(function (l) { return '<li><span>' + l.t + '</span><span>' + money(l.p) + (l.cmp ? '<s>' + money(l.cmp) + '</s>' : '') + '</span></li>'; }).join('') + '</ul>' +
+      '<div class="tot"><span>The whole look</span><b>' + money(L.total) + '</b></div><p class="save">' + save + '</p>' +
+      '<a class="btn" href="#" data-cart>Add the whole look</a><a class="btn btn--ghost" href="' + deep(L) + '" data-mine>Make it mine</a><p class="mine">Change the colour, your numbers or the add-ons in Build Your Curb.</p>';
+    document.getElementById('stname').textContent = 'The ' + L.name + ' look';
+    document.getElementById('sttot').textContent = money(L.total);
+  }
+  function setCur(i, how) {
+    if (i === cur) return;
+    var first = cur < 0; cur = i;
+    [].forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
+    [].forEach.call(pick.children, function (b, k) { b.setAttribute('aria-pressed', k === i); });
+    var active = pick.children[i]; if (active && active.scrollIntoView && !first) { var r = active.getBoundingClientRect(), pr = pick.getBoundingClientRect(); if (r.left < pr.left || r.right > pr.right) pick.scrollTo({left: active.offsetLeft - 20, behavior: RM ? 'auto' : 'smooth'}); }
+    if (first || RM) render(i);
+    else { lookin.classList.add('swap'); clearTimeout(setCur.t); setCur.t = setTimeout(function () { render(i); lookin.classList.remove('swap'); }, 180); }
+    if (!first) track('fys_view_house', {style: LOOKS[i].k, how: how || 'swipe'});
+    // warm the neighbours' night frames when it's dark
+    if (dusk) loadNight(i);
+  }
+  function loadNight(i) { [i - 1, i, i + 1].forEach(function (k) { var h = houses[k]; if (!h) return; var im = h.querySelector('img.n'); if (im && im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } }); }
+  function go(i, how) { var h = houses[Math.max(0, Math.min(houses.length - 1, i))]; track_.scrollTo({left: h.offsetLeft - (track_.clientWidth - h.clientWidth) / 2, behavior: RM ? 'auto' : 'smooth'}); setCur(+h.dataset.i, how); }
+
+  // scroll-linked "walk": the house in the centre settles, the others sit slightly zoomed and dimmed
+  var raf = 0;
+  function frame() {
+    raf = 0; var mid = track_.scrollLeft + track_.clientWidth / 2, best = 0, bd = 1e9;
+    houses.forEach(function (h, k) {
+      var c = h.offsetLeft + h.clientWidth / 2, d = Math.abs(c - mid) / h.clientWidth;
+      if (!RM) h.firstChild.style.setProperty('--z', (1 + Math.min(1, d) * 0.09).toFixed(4));
+      if (Math.abs(c - mid) < bd) { bd = Math.abs(c - mid); best = k; }
+    });
+    setCur(best);
+  }
+  track_.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(frame); }, {passive: true});
+  addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(frame); });
+  track_.addEventListener('click', function (e) { var h = e.target.closest('.house'); if (h && +h.dataset.i !== cur) go(+h.dataset.i, 'tap'); else if (h) document.getElementById('look').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); });
+  pick.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go, 'picker'); });
+  document.getElementById('prev').addEventListener('click', function () { go(cur - 1, 'arrow'); });
+  document.getElementById('next').addEventListener('click', function () { go(cur + 1, 'arrow'); });
+  track_.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, 'key'); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, 'key'); } });
+
+  document.querySelector('.dn').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-t]'); if (!b) return; dusk = b.dataset.t === 'dusk';
+    [].forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+    if (dusk) loadNight(cur);
+    document.body.classList.toggle('dark', dusk);
+    track('fys_time_of_day', {value: b.dataset.t, style: LOOKS[cur].k});
+  });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-cart]'); if (a) {
+      var L = LOOKS[cur]; track('lp_cta_clicked', {cta_location: a.closest('.sticky') ? 'sticky' : 'look_card', style: L.k, total: L.total});
+      if (PREVIEW) { e.preventDefault(); var t = document.getElementById('toast'); t.innerHTML = '<b>Preview: not wired live. Would go to</b>' + cartUrl(L); t.classList.add('on'); clearTimeout(t.t); t.t = setTimeout(function () { t.classList.remove('on'); }, 8000); }
+      else a.href = cartUrl(L);
+      return;
+    }
+    var m = e.target.closest('[data-mine]'); if (m) track('fys_make_it_mine', {style: LOOKS[cur].k});
+  });
+
+  // sticky bar once the street has been seen and the look card is off-screen
+  if ('IntersectionObserver' in window) {
+    var seen = false, cardVis = false, sync = function () { var on = seen && !cardVis; sticky.classList.toggle('show', on); sticky.setAttribute('aria-hidden', !on); };
+    new IntersectionObserver(function (es) { if (!es[0].isIntersecting && es[0].boundingClientRect.top < 0) seen = true; sync(); }, {threshold: 0}).observe(document.querySelector('.intro'));
+    new IntersectionObserver(function (es) { cardVis = es[0].isIntersecting; sync(); }, {threshold: 0.15}).observe(document.getElementById('look'));
+  }
+
+  // preload the next couple of day images after first paint
+  addEventListener('load', function () { houses.slice(1, 3).forEach(function (h) { var im = h.querySelector('img'); im.loading = 'eager'; }); });
+  frame(); setCur(0);
+  track('fys_view_house', {style: LOOKS[0].k, how: 'load'});
+})();
+</script>
+</body>
+</html>
