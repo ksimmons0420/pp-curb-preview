@@ -105,11 +105,15 @@ button{font:inherit;color:inherit}
 .ph>img.on{opacity:1}
 .scene>.plate,.scene>.tint,.scene>.glow,.scene>.obj,.scene>.shadow-mb,.scene>.shadow-pl,.scene>.oldpost,.scene>canvas{display:none!important}
 .ph.dim>img.night{filter:brightness(.55) saturate(.8)}
-.ph__num{position:absolute;z-index:2;left:var(--nx,58.2%);top:var(--ny,53.8%);transform:translate(-50%,-50%);font-family:var(--font-body);font-weight:600;line-height:1;font-size:calc(var(--nh,7.6) * 1cqw);letter-spacing:-.01em;color:#f6f6f4;text-shadow:0 1px 1px rgba(0,0,0,.25);white-space:nowrap;transition:color .4s,text-shadow .6s;pointer-events:none}
-.ph__num.brass{color:#c9a861;text-shadow:0 1px 1px rgba(0,0,0,.3)}
-.ph__num.black{color:#1f1f1f;text-shadow:0 1px 0 rgba(255,255,255,.15)}
-.scene.night .ph__num{filter:brightness(.7)}
-.scene.night.lit .ph__num{filter:none;text-shadow:0 0 1.2cqw rgba(255,214,150,.7)}
+@font-face{font-family:'PP Digits';font-style:normal;font-weight:400;font-display:block;src:url('fonts/josefin-digits-400.woff2') format('woff2')}
+/* numbers live on a plane warped onto the photo's side panel (matrix3d set in JS) */
+.ph__num{position:absolute;z-index:2;left:0;top:0;transform-origin:0 0;pointer-events:none;transition:filter .7s}
+.ph__num b{position:absolute;left:var(--nx,44%);top:var(--ny,55%);transform:translate(-50%,-50%) scaleX(.7);font:400 calc(var(--ph,100px) * .56)/.78 'PP Digits',var(--font-body);letter-spacing:.07em;white-space:nowrap;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(172deg,#f7f8f9 0,#c7cbcf 38%,#eef0f1 52%,#9ea3a8 100%);
+  filter:drop-shadow(calc(var(--ph,100px) * .012) calc(var(--ph,100px) * .018) calc(var(--ph,100px) * .01) rgba(0,0,0,.55)) drop-shadow(0 0 .4px rgba(0,0,0,.35)) blur(.25px)}
+.ph__num.brass b{background-image:linear-gradient(172deg,#ecd49a 0,#b38c47 40%,#e0c17d 55%,#8a6a2e 100%)}
+.scene.night .ph__num{filter:brightness(.55) saturate(.8)}
+.scene.night.lit .ph__num{filter:brightness(1.05)}
 .ph__tray{position:absolute;z-index:2;left:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .ph__tray span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.9);border-radius:999px;padding:3px 10px 3px 3px;box-shadow:0 2px 8px rgba(0,0,0,.15);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:trayin .35s ease both}
 .ph__tray img{width:24px;height:24px;border-radius:50%;object-fit:contain;background:#fff}
@@ -238,7 +242,8 @@ button{font:inherit;color:inherit}
 .xl-door{left:14cqw;top:27.6cqw;width:32.2cqw;height:auto}
 .xl-flag{left:51.5cqw;top:28.6cqw;width:16cqw;height:auto}
 .xl-post{left:41.5cqw;top:63.7cqw;width:20cqw;height:38cqw}
-.xl-nums{left:52cqw;top:36cqw;width:30cqw;text-align:center;font:500 11cqw/1 var(--font-body);color:#e4e5e7;-webkit-text-stroke:.5cqw #5e6165;paint-order:stroke fill;letter-spacing:.4cqw;transform-origin:50% 50%}
+.xl-nums{left:52cqw;top:35cqw;width:30cqw;text-align:center;font:400 12.5cqw/1 'PP Digits',var(--font-body);letter-spacing:.9cqw;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(172deg,#f7f8f9 0,#c7cbcf 38%,#eef0f1 52%,#9ea3a8 100%);filter:drop-shadow(.25cqw .35cqw .2cqw rgba(0,0,0,.55));transform-origin:50% 50%}
+.xl-nums>span{display:inline-block;transform:scaleX(.72)}
 .xchip{position:absolute;margin:0;width:31cqw;opacity:0;transform:scale(.6)}
 .xchip img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(67,67,65,.25)}
 .xchip figcaption{margin-top:6px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
@@ -330,6 +335,38 @@ footer p{max-width:78ch}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .js .rv{opacity:1;transform:none}
+}
+
+/* ===== v0.5 desktop polish (>=1024px): mobile layout is untouched ===== */
+@media(min-width:1024px){
+  /* hero: copy panel left, film right, so the headline never sits on the product */
+  .film{height:min(calc(100svh - 54px),820px);min-height:620px;background:#1d1c1a}
+  .film__media{left:44%;border-radius:0}
+  .film__v{transform:none;object-position:50% 58%}
+  .film__shade{background:linear-gradient(90deg,#1d1c1a 0,rgba(29,28,26,0) 22%),linear-gradient(0deg,rgba(20,19,18,.35) 0,rgba(20,19,18,0) 30%)}
+  .film__copy{top:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:0}
+  .film__copy>*{max-width:calc(44vw - 80px)}
+  .film h1{font-size:clamp(48px,4.6vw,72px);max-width:12ch;margin-bottom:26px;text-shadow:none}
+  .film__copy .chip{align-self:flex-start}
+  /* use film: framed clip on the right, words on the left, no soft full-bleed upscale */
+  .usefilm{height:220svh}
+  .usefilm__stick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:56px;padding:48px max(var(--gutter),calc((100vw - 1180px)/2 + var(--gutter)))}
+  .usefilm__v{position:relative;inset:auto;grid-column:2;grid-row:1;height:min(calc(100svh - 110px),760px);width:auto;aspect-ratio:3/4;max-width:100%;border-radius:var(--radius);box-shadow:0 30px 80px rgba(0,0,0,.45);justify-self:center}
+  .usefilm__shade{display:none}
+  .usefilm__cap{position:relative;top:auto;grid-column:1;grid-row:1;align-self:center;padding:0;margin-top:-140px}
+  .usefilm__cap h2{font-size:clamp(44px,4.4vw,64px)}
+  .usefilm__lines{left:max(var(--gutter),calc((100vw - 1180px)/2 + var(--gutter)));right:auto;width:calc(min(1180px,100vw)/2 - 60px);top:calc(50% + 40px);bottom:auto}
+  .usefilm__lines p{left:0!important;right:0;top:0;bottom:auto;font-size:21px;max-width:26ch;color:rgba(255,255,255,.9)}
+  /* inside the malone: words + callout left, big model right */
+  .anim .xstage{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto 1fr;column-gap:56px;padding:0}
+  .anim .xstage>header{grid-column:1;grid-row:2;align-self:end}
+  .anim .xstage>.xmodel-box{grid-column:2;grid-row:1/5}
+  .anim .xstage>.xcall{grid-column:1;grid-row:3;align-self:start;margin-top:18px}
+  .xmodel{width:min(34vw,440px,64svh)}
+  .anim .xstage>.xmodel-box{justify-items:end}
+  .anim .xstage>header,.anim .xstage>.xcall{max-width:430px;position:relative;z-index:3}
+  .spin__stage{height:440px}
+  .spin__card{max-width:900px}
 }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -462,7 +499,7 @@ footer p{max-width:78ch}
             <img class="xl xl-body" id="xl-body" src="img/ex-black-body.webp" alt="" width="640" height="324">
             <img class="xl xl-door" id="xl-door" src="img/ex-black-door.webp" alt="" width="287" height="324">
             <img class="xl xl-flag" id="xl-flag" src="img/ex-flag.webp" alt="" width="142" height="70">
-            <span class="xl xl-nums" id="xl-nums" aria-hidden="true">214</span>
+            <span class="xl xl-nums" id="xl-nums" aria-hidden="true"><span>214</span></span>
             <figure class="xchip xchip-lock" id="chip-lock"><img src="img/chip-lock.webp" alt="" width="320" height="320" loading="lazy"><figcaption>Key lock</figcaption></figure>
             <figure class="xchip xchip-wood" id="chip-wood"><img src="img/chip-wood.webp" alt="" width="320" height="320" loading="lazy"><figcaption>Wood door</figcaption></figure>
           </div>
@@ -788,7 +825,7 @@ footer p{max-width:78ch}
     $('#xl-door').style.width = (c.seam * W) + 'cqw';
     $('#xl-post').style.left = (14 + c.px * W) + 'cqw'; $('#xl-post').style.width = (c.pw * W) + 'cqw'; $('#xl-post').style.top = (27.6 + c.bh * W - .4) + 'cqw';
     $('#xl-flag').style.left = (14 + .5212 * W * (640 / 640)) + 'cqw';
-    $('#xl-nums').textContent = digits() || '214';
+    $('#xl-nums').innerHTML = '<span>' + (digits() || '214') + '</span>';
   }
   function setPart(i) {
     if (i === curPart) return; curPart = i;
@@ -931,7 +968,24 @@ footer p{max-width:78ch}
   if (!scene || !ph || !window.__pp) return;
   var ORDER = ['black','white','grey','brown','corten','blue','green'], imgs = {};
   // number placement on the side panel, per photo (percent of scene box); measured from each recolour
-  var NUMPOS = window.__ppNumPos || {};
+  // side-panel corners measured on the 1200x1490 photos (all recolours share geometry): TL, TR, BR, BL in image px
+  var QUAD = [[574, 686], [821, 704], [821, 893], [574, 905]], IW = 1200, IH = 1490;
+  function homog(w, h, q) { // maps rect (0,0,w,h) onto quad q -> CSS matrix3d
+    var x0=q[0][0],y0=q[0][1],x1=q[1][0],y1=q[1][1],x2=q[2][0],y2=q[2][1],x3=q[3][0],y3=q[3][1];
+    var dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1;
+    var g=(sx*dy2-dx2*sy)/den,hh=(dx1*sy-sx*dy1)/den;
+    var a=x1-x0+g*x1,b=x3-x0+hh*x3,d=y1-y0+g*y1,e=y3-y0+hh*y3;
+    return 'matrix3d(' + [a/w,d/w,0,g/w, b/h,e/h,0,hh/h, 0,0,1,0, x0,y0,0,1].join(',') + ')';
+  }
+  function place() {
+    var W = scene.clientWidth, H = scene.clientHeight; if (!W) return;
+    var k = Math.max(W / IW, H / IH), ox = (W - IW * k) / 2, oy = (H - IH * k) / 2; // object-fit:cover
+    var q = QUAD.map(function (p) { return [ox + p[0] * k, oy + p[1] * k]; });
+    var w = q[1][0] - q[0][0], h = q[3][1] - q[0][1];
+    num.style.width = w + 'px'; num.style.height = h + 'px'; num.style.setProperty('--ph', h + 'px');
+    num.style.transform = homog(w, h, q);
+  }
+  addEventListener('resize', place);
   ORDER.forEach(function (c) {
     ['day','night'].forEach(function (t) {
       var im = new Image(); im.alt = ''; im.decoding = 'async'; im.className = t;
@@ -950,9 +1004,9 @@ footer p{max-width:78ch}
     Object.keys(imgs).forEach(function (k) { imgs[k].classList.toggle('on', k === key); });
     ph.classList.toggle('dim', S.night && !S.lamp);
     var d = (S.nums || '').replace(/\D/g, '').slice(0, 5);
-    num.textContent = d; num.style.display = d ? '' : 'none';
+    num.innerHTML = d ? '<b>' + d + '</b>' : ''; num.style.display = d ? '' : 'none';
     num.className = 'ph__num ' + (S.finish || 'silver');
-    var p = NUMPOS[S.colour]; if (p) { num.style.setProperty('--nx', p[0] + '%'); num.style.setProperty('--ny', p[1] + '%'); num.style.setProperty('--nh', p[2]); }
+    place();
     ['post', 'planter', 'lamp'].forEach(function (k) {
       if (S[k] && !trayOn[k]) { var s = document.createElement('span'); s.innerHTML = '<img src="' + trayItems[k][0] + '" alt="">' + trayItems[k][1]; tray.appendChild(s); trayOn[k] = s; }
       if (!S[k] && trayOn[k]) { trayOn[k].remove(); delete trayOn[k]; }
