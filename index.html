@@ -368,6 +368,53 @@ footer p{max-width:78ch}
   .spin__stage{height:440px}
   .spin__card{max-width:900px}
 }
+
+/* ===== v0.6 Inside the Malone: real-photo tour + colour row ===== */
+.tour{height:auto}
+.tour.live{height:calc(6 * 85svh + 100svh)}
+.tour__stick{display:grid;gap:14px;padding:26px 0 30px}
+.tour.live .tour__stick{position:sticky;top:0;height:100svh;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:16px 0 calc(92px + env(safe-area-inset-bottom));overflow:hidden}
+.tour__head h2{font-size:clamp(28px,7vw,44px);line-height:1.05;margin:0 0 4px}
+.tour__head .xsub{margin:0}
+.tour__media{position:relative;border-radius:var(--radius);overflow:hidden;background:#e9e6e1;box-shadow:var(--shadow);aspect-ratio:4/5;min-height:0}
+.tour.live .tour__media{aspect-ratio:auto;height:100%;max-height:100%}
+.tf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(var(--z,1));transform-origin:var(--ox,50%) var(--oy,50%);transition:opacity .6s ease;will-change:transform,opacity}
+.tf.on{opacity:1}
+.tour__count{position:absolute;right:12px;top:12px;font-size:11.5px;font-weight:600;letter-spacing:.12em;color:#fff;background:rgba(0,0,0,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 10px;font-variant-numeric:tabular-nums}
+.tour__steps{list-style:none;margin:0;padding:0}
+.tour__steps li{display:flex;gap:12px;background:#fff;border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px}
+.tour__steps .n{font:600 12px/1.9 var(--font-body);letter-spacing:.1em;color:var(--dried-thyme);font-variant-numeric:tabular-nums}
+.tour__steps h3{font-size:21px;margin:0 0 2px}
+.tour__steps p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+.tour.live .tour__steps{position:relative;min-height:158px}
+.tour.live .tour__steps li{position:absolute;left:0;right:0;top:0;margin:0;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none}
+.tour.live .tour__steps li.on{opacity:1;transform:none}
+.tour.static .tf{position:relative;display:none}
+.tour.static .tf[data-s="0"]{display:block;opacity:1}
+.cols{padding:34px 0 10px}
+.cols h3{font-size:26px}
+.cols__row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:12px calc(-1 * var(--gutter)) 0;padding:4px var(--gutter) 10px;scroll-padding:0 var(--gutter)}
+.cols__row::-webkit-scrollbar{display:none}
+.col{flex:0 0 44%;max-width:220px;scroll-snap-align:start;border:0;padding:0;background:none;text-align:left;cursor:pointer;touch-action:manipulation}
+.col img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);border:2px solid transparent;transition:border-color .2s,transform .2s}
+.col span{display:block;margin-top:8px;font-size:14px;font-weight:600}
+.col[aria-pressed="true"] img{border-color:var(--iron-ore)}
+.col:hover img{transform:translateY(-2px)}
+@media(min-width:1024px){
+  .tour.live{height:calc(6 * 80svh + 100svh)}
+  .tour.live .tour__stick{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;column-gap:64px;row-gap:22px;padding:56px 0 48px}
+  .tour.live .tour__head{grid-column:1;grid-row:1;align-self:end}
+  .tour.live .tour__steps{grid-column:1;grid-row:2;align-self:start;min-height:0}
+  .tour.live .tour__media{grid-column:2;grid-row:1/3;height:100%;max-height:820px;aspect-ratio:4/5;width:auto;justify-self:end}
+  .tour.live .tour__steps li{position:relative;opacity:.42;transform:none;margin-bottom:8px;box-shadow:none;background:transparent;padding:10px 0 10px 16px;border-left:2px solid var(--line);border-radius:0;pointer-events:auto}
+  .tour.live .tour__steps li p{max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .4s}
+  .tour.live .tour__steps li.on{opacity:1;border-left-color:var(--iron-ore)}
+  .tour.live .tour__steps li.on p{max-height:120px;opacity:1}
+  .tour.live .tour__steps li.done{opacity:.6}
+  .tour__head h2{font-size:clamp(40px,3.6vw,54px)}
+  .cols__row{margin:16px 0 0;padding:4px 0 10px;overflow:visible;display:grid;grid-template-columns:repeat(7,1fr)}
+  .col{max-width:none}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -486,47 +533,34 @@ footer p{max-width:78ch}
 <!-- ============ DEVICE 3: INSIDE THE MALONE ============ -->
 <section class="inside" id="inside" data-section="inside_malone" aria-labelledby="inside-h">
   <div class="wrap">
-    <div class="xwrap" id="xwrap">
-      <div class="xstage" id="xstage">
-        <header>
+    <div class="tour" id="tour">
+      <div class="tour__stick">
+        <header class="tour__head">
           <p class="eyebrow">Inside the Malone</p>
-          <h2 id="inside-h">Open it up. See why it feels different.</h2>
-          <p class="xsub" id="xsub">Scroll to take a Malone apart, then put it back together.</p>
+          <h2 id="inside-h">Six things you&rsquo;ll notice.</h2>
+          <p class="xsub">Real photos of the real thing. Scroll through.</p>
         </header>
-        <div class="xmodel-box">
-          <div class="xmodel" id="xmodel" role="img" aria-label="The Malone mailbox separating into its parts: steel body, package door, flag, numbers and mounting post">
-            <img class="xl xl-post" id="xl-post" src="img/mb-black-post.webp" alt="" width="178" height="791">
-            <img class="xl xl-body" id="xl-body" src="img/ex-black-body.webp" alt="" width="640" height="324">
-            <img class="xl xl-door" id="xl-door" src="img/ex-black-door.webp" alt="" width="287" height="324">
-            <img class="xl xl-flag" id="xl-flag" src="img/ex-flag.webp" alt="" width="142" height="70">
-            <span class="xl xl-nums" id="xl-nums" aria-hidden="true"><span>214</span></span>
-            <figure class="xchip xchip-lock" id="chip-lock"><img src="img/chip-lock.webp" alt="" width="320" height="320" loading="lazy"><figcaption>Key lock</figcaption></figure>
-            <figure class="xchip xchip-wood" id="chip-wood"><img src="img/chip-wood.webp" alt="" width="320" height="320" loading="lazy"><figcaption>Wood door</figcaption></figure>
-          </div>
+        <div class="tour__media" aria-hidden="true">
+          <img class="tf on" data-s="0" src="img/tour/body.webp" width="1000" height="1250" alt="" style="--ox:62%;--oy:42%">
+          <img class="tf" data-s="1" data-src="img/tour/door.webp" width="1000" height="1250" alt="" style="--ox:40%;--oy:62%">
+          <img class="tf" data-s="2" data-src="img/tour/lock.webp" width="1000" height="1250" alt="" style="--ox:52%;--oy:30%">
+          <img class="tf" data-s="3" data-src="img/tour/wood.webp" width="1000" height="1250" alt="" style="--ox:35%;--oy:50%">
+          <img class="tf" data-s="4" data-f="0" data-src="img/tour/nums1.webp" width="1000" height="1250" alt="" style="--ox:62%;--oy:40%">
+          <img class="tf" data-s="4" data-f="1" data-src="img/tour/nums2.webp" width="1000" height="1250" alt="" style="--ox:58%;--oy:45%">
+          <img class="tf" data-s="4" data-f="2" data-src="img/tour/nums3.webp" width="1000" height="1250" alt="" style="--ox:52%;--oy:45%">
+          <img class="tf" data-s="5" data-f="0" data-src="img/tour/post1.webp" width="1000" height="1250" alt="" style="--ox:55%;--oy:55%">
+          <img class="tf" data-s="5" data-f="1" data-src="img/tour/post2.webp" width="1000" height="1250" alt="" style="--ox:50%;--oy:80%">
+          <span class="tour__count" id="tcount">01 / 06</span>
         </div>
-        <div class="xcall" id="xcall">
-          <div class="xdots" id="xdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-          <h3 id="xt">Steel body</h3>
-          <p id="xp">14-gauge steel with a powder-coat finish, made to order in Woods Cross, Utah.</p>
-        </div>
-        <ol class="xlist" id="xlist"></ol>
+        <ol class="tour__steps" id="tsteps"></ol>
       </div>
     </div>
 
-    <div class="spin" id="spin" data-section="spin_360">
-      <p class="eyebrow">Take a closer look</p>
-      <h3>Drag to spin it.</h3>
-      <div class="spin__card">
-        <div class="spin__stage" id="spinstage" role="group" aria-label="Rotatable model of the Malone mailbox. Drag sideways, or use the arrow buttons.">
-          <div class="cube" id="cube"></div>
-        </div>
-        <div class="spin__ctl">
-          <button type="button" id="rotl" aria-label="Rotate left"><svg class="ico" aria-hidden="true"><use href="#i-caret-left"/></svg></button>
-          <span class="spin__hint"><svg class="ico" aria-hidden="true"><use href="#i-arrows-left-right"/></svg>Drag sideways</span>
-          <button type="button" id="rotr" aria-label="Rotate right"><svg class="ico" aria-hidden="true"><use href="#i-caret-right"/></svg></button>
-        </div>
-        <p class="spin__cap">Illustrative 3D model built from product photography. It follows the colour you picked above. Real photos are further down the page.</p>
-      </div>
+    <div class="cols" id="spin" data-section="colour_row">
+      <p class="eyebrow">Seven colours</p>
+      <h3>Every Malone, side by side.</h3>
+      <div class="cols__row" id="colrow" role="list"></div>
+      <p class="spin__cap">Studio photos of the Regular Malone. Tap one to try it on your curb.</p>
     </div>
 
     <div class="pk" data-section="package_quotes">
@@ -806,83 +840,63 @@ footer p{max-width:78ch}
     window.addEventListener('scroll', sync, {passive: true});
   }
 
-  /* ======================= DEVICE 3: EXPLODED VIEW ======================= */
+  /* ======================= DEVICE 3: PHOTO TOUR (v0.6, real product photos) ======================= */
   var PARTS = [
-    {t: 'Steel body', p: '14-gauge steel with a powder-coat finish, made to order in Woods Cross, Utah.', hi: ['body']},
-    {t: 'Package door', p: 'The door opens all the way, so deliveries go inside instead of sitting on the porch. The interior fits small packages; the Large is built for bigger ones.', hi: ['door']},
-    {t: 'Key lock', p: 'Want it locked? The Malone Locking Mailbox has a built-in key lock (Large size).', hi: ['lock']},
-    {t: 'Wood door option', p: 'A sublimated wood-grain door adds warmth without the upkeep. It is a $25 upgrade.', hi: ['wood']},
-    {t: 'Mounting', p: 'The post slides over a wooden 4x4 set in the ground, or bolts to concrete through the four holes in the base. The mailbox bolts to the post with the included hardware.', hi: ['post']}
+    {k: 'body', t: 'Steel body', p: '14-gauge steel with a powder-coat finish, made to order in Woods Cross, Utah.'},
+    {k: 'door', t: 'Package door', p: 'The door opens all the way, so deliveries go inside instead of sitting on the porch. The interior fits small packages; the Large is built for bigger ones.'},
+    {k: 'lock', t: 'Key lock', p: 'Want it locked? The Malone Locking Mailbox has a built-in key lock (Large size).'},
+    {k: 'wood', t: 'Wood door option', p: 'A sublimated wood-grain door adds warmth without the upkeep. It is a $25 upgrade.'},
+    {k: 'nums', t: 'Magnetic numbers', p: '4-inch numbers that snap onto the steel, so there is nothing to drill. Pick silver or brass.'},
+    {k: 'post', t: 'Mounting', p: 'The post slides over a wooden 4x4 set in the ground, or bolts to concrete through the four holes in the base. The mailbox bolts to the post with the included hardware.'}
   ];
-  var xmap = {body: '#xl-body', door: '#xl-door', lock: '#chip-lock', wood: '#chip-wood', post: '#xl-post'};
-  var xdots = $$('#xdots i'), xt = $('#xt'), xp = $('#xp'), curPart = -1;
-  $('#xlist').innerHTML = PARTS.map(function (p) { return '<li><h3>' + p.t + '</h3><p>' + p.p + '</p></li>'; }).join('');
-  function paintInside() {
-    $('#xl-body').src = 'img/ex-' + S.colour + '-body.webp'; $('#xl-door').src = 'img/ex-' + S.colour + '-door.webp';
-    $('#xl-post').src = 'img/mb-' + S.colour + '-post.webp';
-    var c = COL[S.colour], W = 72;
-    var body = $('#xl-body'); body.style.top = '27.6cqw';
-    $('#xl-door').style.width = (c.seam * W) + 'cqw';
-    $('#xl-post').style.left = (14 + c.px * W) + 'cqw'; $('#xl-post').style.width = (c.pw * W) + 'cqw'; $('#xl-post').style.top = (27.6 + c.bh * W - .4) + 'cqw';
-    $('#xl-flag').style.left = (14 + .5212 * W * (640 / 640)) + 'cqw';
-    $('#xl-nums').innerHTML = '<span>' + (digits() || '214') + '</span>';
+  var tour = $('#tour'), tsteps = $('#tsteps'), tcount = $('#tcount'), frames = $$('#tour .tf'), curPart = -1, curKey = '';
+  tsteps.innerHTML = PARTS.map(function (p, i) { return '<li data-i="' + i + '"><span class="n">0' + (i + 1) + '</span><div><h3>' + p.t + '</h3><p>' + p.p + '</p></div></li>'; }).join('');
+  var lis = $$('#tsteps li');
+  function want(im) { if (im && !im.getAttribute('src') && im.dataset.src) im.src = im.dataset.src; }
+  function show(i, f, t) {
+    var key = i + ':' + f;
+    if (key !== curKey) {
+      curKey = key;
+      frames.forEach(function (im) { var on = +im.dataset.s === i && (+(im.dataset.f || 0)) === f; if (on) want(im); im.classList.toggle('on', on); });
+      frames.forEach(function (im) { if (+im.dataset.s === i + 1 || +im.dataset.s === i) want(im); });
+    }
+    frames.forEach(function (im) { if (im.classList.contains('on')) im.style.setProperty('--z', (1 + t * 0.14).toFixed(4)); });
+    if (i !== curPart) {
+      curPart = i; tcount.textContent = '0' + (i + 1) + ' / 06';
+      lis.forEach(function (li, k) { li.classList.toggle('on', k === i); li.classList.toggle('done', k < i); });
+      interactOnce('inside_malone', 'part_' + PARTS[i].k);
+    }
   }
-  function setPart(i) {
-    if (i === curPart) return; curPart = i;
-    var p = PARTS[i]; xt.textContent = p.t; xp.textContent = p.p;
-    xdots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
-    var key = p.hi[0];
-        interactOnce('inside_malone', 'part_' + key);
+  var traf = 0;
+  function tourFrame() {
+    traf = 0;
+    var r = tour.getBoundingClientRect(), span = tour.offsetHeight - innerHeight;
+    var p = span > 0 ? Math.min(.9999, Math.max(0, -r.top / span)) : 0;
+    var x = p * PARTS.length, i = Math.floor(x), t = x - i;
+    var nf = $$('#tour .tf[data-s="' + i + '"]').length, f = Math.min(nf - 1, Math.floor(t * nf));
+    show(i, f, RM ? 0 : t);
   }
-  var wrapX = $('#xwrap');
-  function staticMode() { document.documentElement.classList.remove('anim'); wrapX.classList.add('static'); $('#xsub').textContent = 'Five parts, one steel mailbox.'; paintInside(); }
-  function initExploded() {
-    paintInside();
-    if (RM || !window.gsap || !window.ScrollTrigger) { staticMode(); return; }
-    gsap.registerPlugin(ScrollTrigger);
-    document.documentElement.classList.add('anim');
-    var tl = gsap.timeline({defaults: {ease: 'power2.inOut'}});
-    tl.to('#xl-door', {xPercent: -118, yPercent: 33, rotation: -8, duration: 1}, 0.1)
-      .to('#xl-flag', {yPercent: -180, duration: 1}, 0.1)
-      .to('#xl-post', {yPercent: 60, duration: 1}, 0.1)
-      .to('#xl-nums', {xPercent: 70, yPercent: -80, duration: 1}, 0.1)
-      .to('#chip-lock', {autoAlpha: 1, scale: 1, duration: .5}, 1.6)
-      .to('#chip-wood', {autoAlpha: 1, scale: 1, duration: .5}, 2.1)
-      .to({}, {duration: .1}, 3.4)
-      .to(['#chip-lock', '#chip-wood'], {autoAlpha: 0, scale: .6, duration: .4}, 3.3)
-      .to(['#xl-door', '#xl-flag', '#xl-post', '#xl-nums'], {xPercent: 0, yPercent: 0, rotation: 0, duration: 1}, 3.5);
-    var TL = 4.5;
-    ScrollTrigger.create({trigger: '#xwrap', start: 'top top', end: 'bottom bottom', scrub: .6, animation: tl,
-      onUpdate: function (st) { var t = st.progress * TL; setPart(t < 1.0 ? 0 : t < 1.6 ? 1 : t < 2.1 ? 2 : t < 2.7 ? 3 : 4); }});
-    setPart(0);
+  function initTour() {
+    if (RM) { tour.classList.add('static'); frames.forEach(want); return; }
+    tour.classList.add('live');
+    addEventListener('scroll', function () { if (!traf) traf = requestAnimationFrame(tourFrame); }, {passive: true});
+    addEventListener('resize', tourFrame); tourFrame();
   }
+  function paintInside() { $$('#colrow .col').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.c === S.colour); }); }
 
-  /* ======================= DEVICE 3b: DRAG TO SPIN ======================= */
-  var cube = $('#cube'), ry = -32, vel = 0, dragging = false, lastX = 0, raf = 0;
-  function buildSpin() {
-    var c = COL[S.colour], Wf = 104, H = Math.round(Wf / c.dr), L = Math.round(Wf * 2.3), Pw = 30, Ph = 150;
-    var door = 'img/ex-' + S.colour + '-door.webp', side = 'img/tex-' + S.colour + '-side.webp', post = 'img/mb-' + S.colour + '-post.webp';
-    var steel = c.steel, dark = 'linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18)),';
-    var f = function (st, css, inner) { return '<div class="f" style="' + st + '">' + (inner || '') + '</div>'; };
-    var pz = Math.round(L * .1);
-    cube.innerHTML =
-      f('width:' + Wf + 'px;height:' + H + 'px;left:' + (-Wf / 2) + 'px;top:' + (-H / 2) + 'px;transform:translateZ(' + (L / 2) + 'px);background-image:url(' + door + ');background-color:' + steel) +
-      f('width:' + Wf + 'px;height:' + H + 'px;left:' + (-Wf / 2) + 'px;top:' + (-H / 2) + 'px;transform:rotateY(180deg) translateZ(' + (L / 2) + 'px);background:' + steel + ';box-shadow:inset 0 0 30px rgba(0,0,0,.25)') +
-      f('width:' + L + 'px;height:' + H + 'px;left:' + (-L / 2) + 'px;top:' + (-H / 2) + 'px;transform:rotateY(90deg) translateZ(' + (Wf / 2) + 'px);background-image:url(' + side + ');background-color:' + steel, '', '<span style="position:absolute;left:44%;top:22%;width:44%;height:56%;display:flex;align-items:center;justify-content:center;font:500 30px/1 Switzer,sans-serif;color:' + (S.finish === 'brass' ? '#c3a266' : '#e4e5e7') + ';letter-spacing:2px">' + digits() + '</span>') +
-      f('width:' + L + 'px;height:' + H + 'px;left:' + (-L / 2) + 'px;top:' + (-H / 2) + 'px;transform:rotateY(-90deg) translateZ(' + (Wf / 2) + 'px);background:' + steel + ';box-shadow:inset 0 0 30px rgba(0,0,0,.25)') +
-      f('width:' + Wf + 'px;height:' + L + 'px;left:' + (-Wf / 2) + 'px;top:' + (-L / 2) + 'px;transform:rotateX(90deg) translateZ(' + (H / 2) + 'px);background:linear-gradient(' + steel + ',' + steel + ');filter:brightness(.92)') +
-      ['0', '90', '180', '270'].map(function (a) { return f('width:' + Pw + 'px;height:' + Ph + 'px;left:' + (-Pw / 2) + 'px;top:' + (H / 2 - 2) + 'px;transform:translateZ(' + pz + 'px) rotateY(' + a + 'deg) translateZ(' + (Pw / 2) + 'px);background:' + steel + ';filter:brightness(' + (a === '0' || a === '180' ? .95 : .72) + ')'); }).join('');
-    setRy(ry);
-  }
-  function setRy(v) { ry = v; cube.style.setProperty('--ry', ry + 'deg'); }
-  function tick() { if (!dragging && Math.abs(vel) > .05) { setRy(ry + vel); vel *= .93; raf = requestAnimationFrame(tick); } else raf = 0; }
-  var stage = $('#spinstage');
-  stage.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; vel = 0; try { stage.setPointerCapture(e.pointerId); } catch (x) {} interactOnce('inside_malone', 'spin_start'); });
-  stage.addEventListener('pointermove', function (e) { if (!dragging) return; var dx = e.clientX - lastX; lastX = e.clientX; vel = dx * .55; setRy(ry + dx * .55); });
-  function endDrag() { if (!dragging) return; dragging = false; if (!RM && !raf) raf = requestAnimationFrame(tick); }
-  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
-  $('#rotl').addEventListener('click', function () { setRy(ry - 30); interactOnce('inside_malone', 'spin_button'); });
-  $('#rotr').addEventListener('click', function () { setRy(ry + 30); interactOnce('inside_malone', 'spin_button'); });
+  /* ======================= DEVICE 3b: COLOUR ROW (real studio photos) ======================= */
+  var CNAME = {black: 'Black', brown: 'Brown', corten: 'Corten Steel', grey: 'Grey', white: 'White', blue: 'Blue', green: 'Green'};
+  $('#colrow').innerHTML = ['black', 'brown', 'corten', 'grey', 'white', 'blue', 'green'].map(function (c) {
+    return '<button type="button" class="col" role="listitem" data-c="' + c + '" aria-pressed="false"><img src="img/colours/' + c + '.webp" width="640" height="800" loading="lazy" decoding="async" alt="The Malone in ' + CNAME[c] + '"><span>' + CNAME[c] + '</span></button>';
+  }).join('');
+  $('#colrow').addEventListener('click', function (e) {
+    var b = e.target.closest('.col'); if (!b) return;
+    S.colour = b.dataset.c; interact('inside_malone', 'colour_row_pick', {value: S.colour});
+    update(); renderPanel(); paintInside();
+    var bt = $('#build'); if (bt) bt.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'});
+  });
+  function buildSpin() {}
+  var cube = null;
 
   /* ======================= SECTION VIEWS + REVEAL (failsafe) ======================= */
   track('lp_pageview', {});
@@ -907,8 +921,8 @@ footer p{max-width:78ch}
     } catch (e) {}
   })();
   renderPanel(); update(); buildSpin();
-  window.addEventListener('load', initExploded);
-  window.__pp = {S: S, update: update, go: go, setRy: setRy, interact: interact, interactOnce: interactOnce, COL: COL, setNight: function (v) { S.night = v; paintScene(); }};
+  initTour(); paintInside();
+  window.__pp = {S: S, update: update, go: go, interact: interact, interactOnce: interactOnce, COL: COL, setNight: function (v) { S.night = v; paintScene(); }};
 })();
 </script>
 <script>
