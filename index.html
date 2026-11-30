@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   POST & PORCH - PREMIUM "BUILD YOUR CURB" PROTOTYPE
-  VERSION 2026-11-30 - build v0.3: film hero (photoreal Seedance clips from real P&P shoot photos, day/dusk) + scroll-scrubbed use film; v0.2: Build Your Curb scene is real 3D (three.js r170, curb3d.js), 2D composite kept as fallback; v0.1 archived at /v1/ (PREVIEW ONLY: not on Shopify, not live, nothing wired)
+  VERSION 2026-11-30 - build v0.4: configurator scene = real photo per colour (summer shoot photo recoloured, day + after dark), 3D retired (curb3d.js unused); v0.3: film hero (photoreal Seedance clips from real P&P shoot photos, day/dusk) + scroll-scrubbed use film; v0.2: Build Your Curb scene is real 3D (three.js r170, curb3d.js), 2D composite kept as fallback; v0.1 archived at /v1/ (PREVIEW ONLY: not on Shopify, not live, nothing wired)
   Devices: #1 Build Your Curb (configurator + Day/After dark), #3 Inside the Malone (scroll exploded view + drag-to-spin)
   Prices/variant IDs: snapshot of postandporch.com/products.json on 2026-11-28. RE-CHECK BEFORE ANY LAUNCH.
 -->
@@ -99,8 +99,24 @@ button{font:inherit;color:inherit}
 @media(min-width:900px){.usefilm__lines p{left:max(var(--gutter),calc((100vw - 1180px)/2 + var(--gutter)))}}
 @media(prefers-reduced-motion:reduce){.film__v{transition:none;transform:none}.usefilm{height:auto}.usefilm__stick{position:relative;height:80svh}.usefilm__lines p{opacity:1;position:relative}}
 
+/* v0.4 real-photo scene */
+.scene .ph{inset:0;background:#c9c4bb}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease,filter .7s ease}
+.ph>img.on{opacity:1}
+.scene>.plate,.scene>.tint,.scene>.glow,.scene>.obj,.scene>.shadow-mb,.scene>.shadow-pl,.scene>.oldpost,.scene>canvas{display:none!important}
+.ph.dim>img.night{filter:brightness(.55) saturate(.8)}
+.ph__num{position:absolute;z-index:2;left:var(--nx,58.2%);top:var(--ny,53.8%);transform:translate(-50%,-50%);font-family:var(--font-body);font-weight:600;line-height:1;font-size:calc(var(--nh,7.6) * 1cqw);letter-spacing:-.01em;color:#f6f6f4;text-shadow:0 1px 1px rgba(0,0,0,.25);white-space:nowrap;transition:color .4s,text-shadow .6s;pointer-events:none}
+.ph__num.brass{color:#c9a861;text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.ph__num.black{color:#1f1f1f;text-shadow:0 1px 0 rgba(255,255,255,.15)}
+.scene.night .ph__num{filter:brightness(.7)}
+.scene.night.lit .ph__num{filter:none;text-shadow:0 0 1.2cqw rgba(255,214,150,.7)}
+.ph__tray{position:absolute;z-index:2;left:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.ph__tray span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.9);border-radius:999px;padding:3px 10px 3px 3px;box-shadow:0 2px 8px rgba(0,0,0,.15);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:trayin .35s ease both}
+.ph__tray img{width:24px;height:24px;border-radius:50%;object-fit:contain;background:#fff}
+@keyframes trayin{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+
 /* scene: everything is positioned in cqw so the scene scales as one image */
-.scene{position:relative;container-type:inline-size;aspect-ratio:1/1;width:100%;max-width:640px;border-radius:var(--radius);overflow:hidden;background:#c9c4bb;box-shadow:var(--shadow);isolation:isolate}
+.scene{position:relative;container-type:inline-size;aspect-ratio:4/5;width:100%;max-width:640px;border-radius:var(--radius);overflow:hidden;background:#c9c4bb;box-shadow:var(--shadow);isolation:isolate}
 .scene>*{position:absolute}
 .scene canvas.c3d{inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .5s}
 .scene.is3d canvas.c3d{opacity:1}
@@ -385,6 +401,8 @@ footer p{max-width:78ch}
         <img class="obj obj--pl planter" id="planter" src="img/planter.webp" width="560" height="841" alt="" aria-hidden="true">
         <div class="glow glow--spill"></div>
         <div class="glow glow--ground"></div>
+        <!-- v0.4: real-photo scene per colour (P&P summer shoot photo, recoloured); replaces the 3D/2D composite -->
+        <div class="ph" id="ph" aria-hidden="true"><span class="ph__num" id="phnum"></span><div class="ph__tray" id="phtray"></div></div>
         <div class="dn" id="dn" role="group" aria-label="Time of day">
           <button type="button" data-time="day" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>Day</button>
           <button type="button" data-time="night" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-moon-stars"/></svg>After dark</button>
@@ -884,7 +902,42 @@ footer p{max-width:78ch}
   addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll);
   onScroll();
 })();
+/* v0.4 real-photo configurator scene */
+(function () {
+  var scene = document.getElementById('scene'), ph = document.getElementById('ph'), num = document.getElementById('phnum'), tray = document.getElementById('phtray');
+  if (!scene || !ph || !window.__pp) return;
+  var ORDER = ['black','white','grey','brown','corten','blue','green'], imgs = {};
+  // number placement on the side panel, per photo (percent of scene box); measured from each recolour
+  var NUMPOS = window.__ppNumPos || {};
+  ORDER.forEach(function (c) {
+    ['day','night'].forEach(function (t) {
+      var im = new Image(); im.alt = ''; im.decoding = 'async'; im.className = t;
+      im.dataset.src = 'img/scene-' + c + '-' + t + '.webp';
+      if (c === window.__pp.S.colour && t === 'day') { im.src = im.dataset.src; im.fetchPriority = 'high'; }
+      ph.insertBefore(im, num); imgs[c + t] = im;
+    });
+  });
+  function want(im) { if (!im.src) im.src = im.dataset.src; }
+  // warm the rest after first paint
+  addEventListener('load', function () { setTimeout(function () { ORDER.forEach(function (c) { want(imgs[c + 'day']); }); }, 800); });
+  var trayItems = {post: ['img/mb-black-post.webp', 'Matching post'], planter: ['img/planter.webp', 'Planter'], lamp: ['img/lamp.webp', 'Gooseneck light']}, trayOn = {};
+  function paint(S) {
+    var key = S.colour + (S.night ? 'night' : 'day');
+    want(imgs[key]);
+    Object.keys(imgs).forEach(function (k) { imgs[k].classList.toggle('on', k === key); });
+    ph.classList.toggle('dim', S.night && !S.lamp);
+    var d = (S.nums || '').replace(/\D/g, '').slice(0, 5);
+    num.textContent = d; num.style.display = d ? '' : 'none';
+    num.className = 'ph__num ' + (S.finish || 'silver');
+    var p = NUMPOS[S.colour]; if (p) { num.style.setProperty('--nx', p[0] + '%'); num.style.setProperty('--ny', p[1] + '%'); num.style.setProperty('--nh', p[2]); }
+    ['post', 'planter', 'lamp'].forEach(function (k) {
+      if (S[k] && !trayOn[k]) { var s = document.createElement('span'); s.innerHTML = '<img src="' + trayItems[k][0] + '" alt="">' + trayItems[k][1]; tray.appendChild(s); trayOn[k] = s; }
+      if (!S[k] && trayOn[k]) { trayOn[k].remove(); delete trayOn[k]; }
+    });
+  }
+  scene.addEventListener('pp:state', function (e) { paint(e.detail); });
+  paint(window.__pp.S);
+})();
 </script>
-<script type="module" src="curb3d.js"></script>
 </body>
 </html>
