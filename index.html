@@ -432,7 +432,7 @@ footer p{max-width:78ch}
 <!-- ============ USE FILM (v0.3): scroll scrubs a real-photo clip ============ -->
 <section class="usefilm" id="usefilm" data-section="use_film" aria-labelledby="use-h">
   <div class="usefilm__stick">
-    <video class="usefilm__v" id="uv" src="video/use-open.mp4" poster="video/use-open.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+    <canvas class="usefilm__v" id="uv" aria-hidden="true" style="background:#1d1c1a url(img/use/01.webp) center/cover no-repeat"></canvas>
     <div class="usefilm__shade"></div>
     <div class="usefilm__cap wrap">
       <p class="eyebrow">Every day, for years</p>
@@ -885,15 +885,29 @@ footer p{max-width:78ch}
       track('toggle_time', {value: b.dataset.film});
     });
   });
-  // use film: scroll position drives currentTime
-  var sec = document.getElementById('usefilm'), uv = document.getElementById('uv'), lines = document.querySelectorAll('#ulines p');
-  if (!sec || !uv || reduce) return;
-  var target = 0, shown = 0, dur = 0, raf = 0, seen = false;
-  uv.addEventListener('loadedmetadata', function () { dur = uv.duration || 0; });
+  // use film: scroll position picks a frame from an image sequence drawn on a canvas
+  // (iOS Safari will not paint a scrubbed <video> that was never played, so no video here)
+  var sec = document.getElementById('usefilm'), cv = document.getElementById('uv'), lines = document.querySelectorAll('#ulines p');
+  if (!sec || !cv || !cv.getContext) return;
+  var N = 61, frames = [], ctx = cv.getContext('2d'), drawn = -1;
+  function src(i) { return 'img/use/' + (i < 9 ? '0' : '') + (i + 1) + '.webp'; }
+  function load(i) { if (frames[i]) return; var im = new Image(); im.decoding = 'async'; im.onload = function () { if (i === want || drawn < 0) draw(i); }; im.src = src(i); frames[i] = im; }
+  function size() { var r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); drawn = -1; draw(want); }
+  function draw(i) {
+    // nearest loaded frame at or before i, so fast scrolls still show something
+    for (var k = i; k >= 0; k--) { var im = frames[k]; if (im && im.complete && im.naturalWidth) { i = k; break; } if (k === 0) return; }
+    if (i === drawn) return; var im2 = frames[i], cw = cv.width, ch = cv.height, s = Math.max(cw / im2.naturalWidth, ch / im2.naturalHeight), w = im2.naturalWidth * s, h = im2.naturalHeight * s;
+    ctx.drawImage(im2, (cw - w) / 2, (ch - h) / 2, w, h); drawn = i;
+  }
+  var want = reduce ? N - 1 : 0;
+  load(want); addEventListener('resize', size); size();
+  if (reduce) return;
+  new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { for (var i = 0; i < N; i++) load(i); o.disconnect(); } }, {rootMargin: '150% 0px'}).observe(sec);
+  var target = 0, shown = 0, raf = 0, seen = false;
   function prog() { var r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight; return Math.min(1, Math.max(0, -r.top / (span || 1))); }
   function tick() {
-    raf = 0; shown += (target - shown) * 0.18; if (!dur && isFinite(uv.duration)) dur = uv.duration;
-    if (dur && Math.abs(uv.currentTime - shown * dur) > 0.02) { try { uv.currentTime = Math.min(dur - 0.05, shown * dur); } catch (e) {} }
+    raf = 0; shown += (target - shown) * 0.2;
+    want = Math.min(N - 1, Math.round(shown * (N - 1))); draw(want);
     var i = Math.min(lines.length - 1, Math.floor(shown * lines.length));
     lines.forEach(function (p, j) { p.classList.toggle('on', j === i); });
     if (Math.abs(target - shown) > 0.001) raf = requestAnimationFrame(tick);
